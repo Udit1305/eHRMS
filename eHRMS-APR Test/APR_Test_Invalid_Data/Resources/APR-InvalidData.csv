@@ -1,0 +1,2 @@
+*** Test Cases ***;${User_Name};${Password};${Current Salary};${Basic Salary};${APR Fill};${State Name};${District Name};${Property_Address};${Property_Type};${Land_in_square_feet};${Current_Value};${Type_Of_Ownership1};${Type_Of_Ownership2};${Name_of_land_owner};${Relationship_with_the_land_owner};${Other};${Type_Of_Purchase};${Vendor_Name};${Annual Income};${Accusation}
+Fill the APR form and submit;testempname@yopmail.com;Mapit@123;78;74;Yes;number:23;number:320;Test Address;Residential;5000;18500000;True;False;Test Owner Name;8;Test;Purchased;Test Vendor Name;350000;Test

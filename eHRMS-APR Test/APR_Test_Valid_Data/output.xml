@@ -1,0 +1,1154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 5.0a1 (Python 3.10.1 on win32)" generated="20220308 16:54:35.600" rpa="false" schemaversion="3">
+<suite id="s1" name="Valid Data APR" source="C:\Users\Dell\PycharmProjects\RobotFramework\eHRMS-APR Test\APR_Test_Valid_Data\Valid_Data_APR.robot">
+<test id="s1-t1" name="Fill the APR form by providing 'Type Of Ownership' as 'Other' and submit">
+<kw name="Open the browser with the eHRMS url" library="Resource" type="SETUP">
+<kw name="Open Browser" library="SeleniumLibrary">
+<arg>${URL}</arg>
+<arg>${Browser}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<msg timestamp="20220308 16:54:35.840" level="INFO">Opening browser 'Chrome' to base url 'https://sarabhai-coe.mapit.gov.in/eHRMS_Test/main/Home/Index'.</msg>
+<status status="PASS" starttime="20220308 16:54:35.840" endtime="20220308 16:54:38.434"/>
+</kw>
+<status status="PASS" starttime="20220308 16:54:35.840" endtime="20220308 16:54:38.434"/>
+</kw>
+<kw name="Fill the APR form and submit">
+<arg>drseema.shrivastava@yopmail.com</arg>
+<arg>Mapit@123</arg>
+<arg>number:23</arg>
+<arg>Test Address</arg>
+<arg>Residential</arg>
+<arg>5000</arg>
+<arg>18500000</arg>
+<arg>False</arg>
+<arg>Test Owner Name</arg>
+<arg>1</arg>
+<arg>Purchased</arg>
+<arg>Test Vendor Name</arg>
+<arg>3500000</arg>
+<arg>Test</arg>
+<arg>sample.pdf</arg>
+<kw name="Fill the login Form">
+<arg>${User_Name}</arg>
+<arg>${Password}</arg>
+<kw name="Sleep" library="BuiltIn">
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220308 16:54:41.453" level="INFO">Slept 3 seconds</msg>
+<status status="PASS" starttime="20220308 16:54:38.434" endtime="20220308 16:54:41.454"/>
+</kw>
+<kw name="Click Button" library="SeleniumLibrary">
+<arg>Login</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<msg timestamp="20220308 16:54:41.454" level="INFO">Clicking button 'Login'.</msg>
+<status status="PASS" starttime="20220308 16:54:41.454" endtime="20220308 16:54:41.517"/>
+</kw>
+<kw name="Click Link" library="SeleniumLibrary">
+<arg>Login With Username</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<msg timestamp="20220308 16:54:41.518" level="INFO">Clicking link 'Login With Username'.</msg>
+<status status="PASS" starttime="20220308 16:54:41.517" endtime="20220308 16:54:41.931"/>
+</kw>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>id:username</arg>
+<arg>${User_Name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220308 16:54:41.931" level="INFO">Typing text 'drseema.shrivastava@yopmail.com' into text field 'id:username'.</msg>
+<status status="PASS" starttime="20220308 16:54:41.931" endtime="20220308 16:54:42.050"/>
+</kw>
+<kw name="Input Password" library="SeleniumLibrary">
+<arg>id:password</arg>
+<arg>${Password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<msg timestamp="20220308 16:54:42.050" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg timestamp="20220308 16:54:42.090" level="INFO">Temporally setting log level to: NONE</msg>
+<msg timestamp="20220308 16:54:42.140" level="INFO">Log level changed from NONE to INFO.</msg>
+<status status="PASS" starttime="20220308 16:54:42.050" endtime="20220308 16:54:42.140"/>
+</kw>
+<kw name="Get Value From User" library="Dialogs">
+<var>${Captcha}</var>
+<arg>Enter Captcha</arg>
+<doc>Pauses test execution and asks user to input a value.</doc>
+<msg timestamp="20220308 16:54:44.108" level="INFO">${Captcha} = 57</msg>
+<status status="PASS" starttime="20220308 16:54:42.140" endtime="20220308 16:54:44.108"/>
+</kw>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>id=captcha</arg>
+<arg>${Captcha}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220308 16:54:44.109" level="INFO">Typing text '57' into text field 'id=captcha'.</msg>
+<status status="PASS" starttime="20220308 16:54:44.108" endtime="20220308 16:54:44.211"/>
+</kw>
+<status status="PASS" starttime="20220308 16:54:38.434" endtime="20220308 16:54:44.211"/>
+</kw>
+<kw name="Wait until it checks and allows to login">
+<arg>${Employee_Dashboard}</arg>
+<kw name="Click Button" library="SeleniumLibrary">
+<arg>Login</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<msg timestamp="20220308 16:54:44.211" level="INFO">Clicking button 'Login'.</msg>
+<status status="PASS" starttime="20220308 16:54:44.211" endtime="20220308 16:54:44.278"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>10s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220308 16:54:54.282" level="INFO">Slept 10 seconds</msg>
+<status status="PASS" starttime="20220308 16:54:44.278" endtime="20220308 16:54:54.283"/>
+</kw>
+<kw name="Element Text Should Be" library="SeleniumLibrary">
+<arg>${element}</arg>
+<arg>Employee Dashboard</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<msg timestamp="20220308 16:54:54.283" level="INFO">Verifying element 'css:.breadcrumb-elements' contains exact text 'Employee Dashboard'.</msg>
+<status status="PASS" starttime="20220308 16:54:54.283" endtime="20220308 16:54:54.330"/>
+</kw>
+<status status="PASS" starttime="20220308 16:54:44.211" endtime="20220308 16:54:54.330"/>
+</kw>
+<kw name="Go to Module &gt;&gt; Annual Property Return (APR) Panel">
+<kw name="Click Link" library="SeleniumLibrary">
+<arg>Module</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<msg timestamp="20220308 16:54:54.330" level="INFO">Clicking link 'Module'.</msg>
+<status status="PASS" starttime="20220308 16:54:54.330" endtime="20220308 16:54:54.399"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220308 16:54:57.402" level="INFO">Slept 3 seconds</msg>
+<status status="PASS" starttime="20220308 16:54:54.399" endtime="20220308 16:54:57.402"/>
+</kw>
+<kw name="Click Link" library="SeleniumLibrary">
+<arg>Annual Property Return (APR)</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<msg timestamp="20220308 16:54:57.402" level="INFO">Clicking link 'Annual Property Return (APR)'.</msg>
+<status status="PASS" starttime="20220308 16:54:57.402" endtime="20220308 16:54:57.711"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>10s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220308 16:55:07.729" level="INFO">Slept 10 seconds</msg>
+<status status="PASS" starttime="20220308 16:54:57.711" endtime="20220308 16:55:07.729"/>
+</kw>
+<kw name="Get Element Count" library="SeleniumLibrary">
+<var>${Record_Count}</var>
+<arg>${Records_element}</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<msg timestamp="20220308 16:55:07.746" level="INFO">${Record_Count} = 0</msg>
+<status status="PASS" starttime="20220308 16:55:07.729" endtime="20220308 16:55:07.746"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>${Record_Count}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20220308 16:55:07.746" level="INFO">0</msg>
+<status status="PASS" starttime="20220308 16:55:07.746" endtime="20220308 16:55:07.746"/>
+</kw>
+<kw name="Evaluate" library="BuiltIn">
+<var>${Index}</var>
+<arg>${Record_Count}+1</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<msg timestamp="20220308 16:55:07.746" level="INFO">${Index} = 1</msg>
+<status status="PASS" starttime="20220308 16:55:07.746" endtime="20220308 16:55:07.746"/>
+</kw>
+<kw name="Set Global Variable" library="BuiltIn">
+<arg>${Index}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<msg timestamp="20220308 16:55:07.746" level="INFO">${Index} = 1</msg>
+<status status="PASS" starttime="20220308 16:55:07.746" endtime="20220308 16:55:07.746"/>
+</kw>
+<status status="PASS" starttime="20220308 16:54:54.330" endtime="20220308 16:55:07.746"/>
+</kw>
+<kw name="Fill the APR form">
+<arg>${State_Name}</arg>
+<arg>${Property_Address}</arg>
+<arg>${Property_Type}</arg>
+<arg>${Land_in_square_feet}</arg>
+<arg>${Current_Value}</arg>
+<arg>${Type_Of_Ownership}</arg>
+<arg>${Name_of_land_owner}</arg>
+<arg>${Relationship_with_the_land_owner}</arg>
+<arg>${Other}</arg>
+<arg>${Type_Of_Purchase}</arg>
+<arg>${Vendor_Name}</arg>
+<arg>${Annual Income}</arg>
+<arg>${Accusation}</arg>
+<arg>${File_Name}</arg>
+<kw name="Select From List By Value" library="SeleniumLibrary">
+<arg>StateId</arg>
+<arg>${State_Name}</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<msg timestamp="20220308 16:55:07.746" level="INFO">Selecting options from selection list 'StateId' by value number:23.</msg>
+<status status="PASS" starttime="20220308 16:55:07.746" endtime="20220308 16:55:07.825"/>
+</kw>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>PropertyAddress</arg>
+<arg>${Property_Address}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220308 16:55:07.826" level="INFO">Typing text 'Test Address' into text field 'PropertyAddress'.</msg>
+<status status="PASS" starttime="20220308 16:55:07.826" endtime="20220308 16:55:07.938"/>
+</kw>
+<kw name="Select From List By Value" library="SeleniumLibrary">
+<arg>AreaType</arg>
+<arg>${Property_Type}</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<msg timestamp="20220308 16:55:07.938" level="INFO">Selecting options from selection list 'AreaType' by value Residential.</msg>
+<status status="PASS" starttime="20220308 16:55:07.938" endtime="20220308 16:55:08.005"/>
+</kw>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>Area</arg>
+<arg>${Land_in_square_feet}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220308 16:55:08.005" level="INFO">Typing text '5000' into text field 'Area'.</msg>
+<status status="PASS" starttime="20220308 16:55:08.005" endtime="20220308 16:55:08.119"/>
+</kw>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>CurrentValue</arg>
+<arg>${Current_Value}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220308 16:55:08.119" level="INFO">Typing text '18500000' into text field 'CurrentValue'.</msg>
+<status status="PASS" starttime="20220308 16:55:08.119" endtime="20220308 16:55:08.234"/>
+</kw>
+<kw name="Select From List By Value" library="SeleniumLibrary">
+<arg>ddlonedtype</arg>
+<arg>${Type_Of_Ownership}</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<msg timestamp="20220308 16:55:08.234" level="INFO">Selecting options from selection list 'ddlonedtype' by value False.</msg>
+<status status="PASS" starttime="20220308 16:55:08.234" endtime="20220308 16:55:08.309"/>
+</kw>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>Owner</arg>
+<arg>${Name_of_land_owner}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220308 16:55:08.312" level="INFO">Typing text 'Test Owner Name' into text field 'Owner'.</msg>
+<status status="PASS" starttime="20220308 16:55:08.312" endtime="20220308 16:55:08.440"/>
+</kw>
+<kw name="Select From List By Value" library="SeleniumLibrary">
+<arg>Relationship_Id</arg>
+<arg>${Relationship_with_the_land_owner}</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<msg timestamp="20220308 16:55:08.440" level="INFO">Selecting options from selection list 'Relationship_Id' by value 1.</msg>
+<status status="PASS" starttime="20220308 16:55:08.440" endtime="20220308 16:55:08.501"/>
+</kw>
+<if>
+<branch type="IF" condition="'${Relationship_with_the_land_owner}' == '8'">
+<kw name="Wait Until Element Is Visible" library="SeleniumLibrary">
+<arg>OtherRelation</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="NOT RUN" starttime="20220308 16:55:08.509" endtime="20220308 16:55:08.509"/>
+</kw>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>OtherRelation</arg>
+<arg>${Other}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="NOT RUN" starttime="20220308 16:55:08.509" endtime="20220308 16:55:08.509"/>
+</kw>
+<status status="NOT RUN" starttime="20220308 16:55:08.509" endtime="20220308 16:55:08.509"/>
+</branch>
+<status status="PASS" starttime="20220308 16:55:08.509" endtime="20220308 16:55:08.509"/>
+</if>
+<kw name="Select From List By Value" library="SeleniumLibrary">
+<arg>ddlpurchasetype</arg>
+<arg>${Type_Of_Purchase}</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<msg timestamp="20220308 16:55:08.509" level="INFO">Selecting options from selection list 'ddlpurchasetype' by value Purchased.</msg>
+<status status="PASS" starttime="20220308 16:55:08.509" endtime="20220308 16:55:08.581"/>
+</kw>
+<kw name="Execute Manual Step" library="Dialogs">
+<arg>Select Date Manually.</arg>
+<doc>Pauses test execution until user sets the keyword status.</doc>
+<status status="PASS" starttime="20220308 16:55:08.581" endtime="20220308 16:55:15.105"/>
+</kw>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>VendorName</arg>
+<arg>${Vendor_Name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220308 16:55:15.107" level="INFO">Typing text 'Test Vendor Name' into text field 'VendorName'.</msg>
+<status status="PASS" starttime="20220308 16:55:15.105" endtime="20220308 16:55:15.246"/>
+</kw>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>AnnualEarnings</arg>
+<arg>${Annual Income}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220308 16:55:15.246" level="INFO">Typing text '3500000' into text field 'AnnualEarnings'.</msg>
+<status status="PASS" starttime="20220308 16:55:15.246" endtime="20220308 16:55:15.363"/>
+</kw>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>Conviction</arg>
+<arg>${Accusation}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220308 16:55:15.363" level="INFO">Typing text 'Test' into text field 'Conviction'.</msg>
+<status status="PASS" starttime="20220308 16:55:15.363" endtime="20220308 16:55:15.472"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220308 16:55:18.487" level="INFO">Slept 3 seconds</msg>
+<status status="PASS" starttime="20220308 16:55:15.472" endtime="20220308 16:55:18.487"/>
+</kw>
+<kw name="Directory Should Exist" library="OperatingSystem">
+<arg>D:\Map_IT/eHRMS</arg>
+<doc>Fails unless the given path points to an existing directory.</doc>
+<msg timestamp="20220308 16:55:18.487" level="INFO" html="true">Directory '&lt;a href="file://D:\Map_IT\eHRMS"&gt;D:\Map_IT\eHRMS&lt;/a&gt;' exists.</msg>
+<status status="PASS" starttime="20220308 16:55:18.487" endtime="20220308 16:55:18.487"/>
+</kw>
+<kw name="File Should Exist" library="OperatingSystem">
+<arg>D:\Map_IT/eHRMS/${File_Name}</arg>
+<doc>Fails unless the given ``path`` points to an existing file.</doc>
+<msg timestamp="20220308 16:55:18.487" level="INFO" html="true">File '&lt;a href="file://D:\Map_IT\eHRMS\sample.pdf"&gt;D:\Map_IT\eHRMS\sample.pdf&lt;/a&gt;' exists.</msg>
+<status status="PASS" starttime="20220308 16:55:18.487" endtime="20220308 16:55:18.487"/>
+</kw>
+<kw name="Choose File" library="SeleniumLibrary">
+<arg>FileofPage</arg>
+<arg>D:/Map_IT/eHRMS/${File_Name}</arg>
+<doc>Inputs the ``file_path`` into the file input field ``locator``.</doc>
+<msg timestamp="20220308 16:55:18.487" level="INFO">Sending D:\Map_IT\eHRMS\sample.pdf to browser.</msg>
+<status status="PASS" starttime="20220308 16:55:18.487" endtime="20220308 16:55:18.548"/>
+</kw>
+<status status="PASS" starttime="20220308 16:55:07.746" endtime="20220308 16:55:18.548"/>
+</kw>
+<kw name="click on save button to submit the form">
+<kw name="Click Button" library="SeleniumLibrary">
+<arg>Save</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<msg timestamp="20220308 16:55:18.548" level="INFO">Clicking button 'Save'.</msg>
+<status status="PASS" starttime="20220308 16:55:18.548" endtime="20220308 16:55:18.630"/>
+</kw>
+<kw name="Wait Until Element Is Visible" library="SeleniumLibrary">
+<arg>css:.swal2-popup</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" starttime="20220308 16:55:18.639" endtime="20220308 16:55:19.740"/>
+</kw>
+<kw name="Element Text Should Be" library="SeleniumLibrary">
+<arg>xpath:(//*[@class='swal2-title'])</arg>
+<arg>Success</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<msg timestamp="20220308 16:55:19.740" level="INFO">Verifying element 'xpath:(//*[@class='swal2-title'])' contains exact text 'Success'.</msg>
+<status status="PASS" starttime="20220308 16:55:19.740" endtime="20220308 16:55:19.770"/>
+</kw>
+<kw name="Element Text Should Be" library="SeleniumLibrary">
+<arg>xpath:(//*[@class='swal2-content'])</arg>
+<arg>Annual Property Return Detail Added successfully!</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<msg timestamp="20220308 16:55:19.770" level="INFO">Verifying element 'xpath:(//*[@class='swal2-content'])' contains exact text 'Annual Property Return Detail Added successfully!'.</msg>
+<status status="PASS" starttime="20220308 16:55:19.770" endtime="20220308 16:55:19.803"/>
+</kw>
+<kw name="Click Button" library="SeleniumLibrary">
+<arg>Ok</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<msg timestamp="20220308 16:55:19.803" level="INFO">Clicking button 'Ok'.</msg>
+<status status="PASS" starttime="20220308 16:55:19.803" endtime="20220308 16:55:20.731"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220308 16:55:23.741" level="INFO">Slept 3 seconds</msg>
+<status status="PASS" starttime="20220308 16:55:20.731" endtime="20220308 16:55:23.741"/>
+</kw>
+<status status="PASS" starttime="20220308 16:55:18.548" endtime="20220308 16:55:23.741"/>
+</kw>
+<kw name="Verify newly added record">
+<kw name="Get Element Count" library="SeleniumLibrary">
+<var>${Record_Count}</var>
+<arg>${Records_element}</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<msg timestamp="20220308 16:55:23.756" level="INFO">${Record_Count} = 1</msg>
+<status status="PASS" starttime="20220308 16:55:23.741" endtime="20220308 16:55:23.756"/>
+</kw>
+<if>
+<branch type="IF" condition="${Record_Count} == ${Index}">
+<kw name="Pass Execution" library="BuiltIn">
+<arg>Record added successfully.</arg>
+<doc>Skips rest of the current test, setup, or teardown with PASS status.</doc>
+<msg timestamp="20220308 16:55:23.756" level="INFO">Execution passed with message:
+Record added successfully.</msg>
+<status status="PASS" starttime="20220308 16:55:23.756" endtime="20220308 16:55:23.756"/>
+</kw>
+<status status="PASS" starttime="20220308 16:55:23.756" endtime="20220308 16:55:23.756"/>
+</branch>
+<status status="PASS" starttime="20220308 16:55:23.756" endtime="20220308 16:55:23.756"/>
+</if>
+<status status="PASS" starttime="20220308 16:55:23.741" endtime="20220308 16:55:23.756"/>
+</kw>
+<status status="PASS" starttime="20220308 16:54:38.434" endtime="20220308 16:55:23.756"/>
+</kw>
+<kw name="Close the Browser Session" library="Resource" type="TEARDOWN">
+<kw name="Close Browser" library="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" starttime="20220308 16:55:23.772" endtime="20220308 16:55:25.922"/>
+</kw>
+<status status="PASS" starttime="20220308 16:55:23.756" endtime="20220308 16:55:25.922"/>
+</kw>
+<status status="PASS" starttime="20220308 16:54:35.840" endtime="20220308 16:55:25.922">Record added successfully.</status>
+</test>
+<test id="s1-t2" name="Fill the APR form by providing 'Type Of Ownership' as 'Self' and submit">
+<kw name="Open the browser with the eHRMS url" library="Resource" type="SETUP">
+<kw name="Open Browser" library="SeleniumLibrary">
+<arg>${URL}</arg>
+<arg>${Browser}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<msg timestamp="20220308 16:55:25.922" level="INFO">Opening browser 'Chrome' to base url 'https://sarabhai-coe.mapit.gov.in/eHRMS_Test/main/Home/Index'.</msg>
+<status status="PASS" starttime="20220308 16:55:25.922" endtime="20220308 16:55:28.187"/>
+</kw>
+<status status="PASS" starttime="20220308 16:55:25.922" endtime="20220308 16:55:28.187"/>
+</kw>
+<kw name="Fill the APR form and submit">
+<arg>drseema.shrivastava@yopmail.com</arg>
+<arg>Mapit@123</arg>
+<arg>number:23</arg>
+<arg>Test Address</arg>
+<arg>Commercial</arg>
+<arg>5000</arg>
+<arg>9500000</arg>
+<arg>True</arg>
+<arg>Test My Name</arg>
+<arg>Purchased</arg>
+<arg>Test Vendor Name</arg>
+<arg>3500000</arg>
+<arg>Test</arg>
+<arg>sample.pdf</arg>
+<kw name="Fill the login Form">
+<arg>${User_Name}</arg>
+<arg>${Password}</arg>
+<kw name="Sleep" library="BuiltIn">
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220308 16:55:31.195" level="INFO">Slept 3 seconds</msg>
+<status status="PASS" starttime="20220308 16:55:28.188" endtime="20220308 16:55:31.195"/>
+</kw>
+<kw name="Click Button" library="SeleniumLibrary">
+<arg>Login</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<msg timestamp="20220308 16:55:31.195" level="INFO">Clicking button 'Login'.</msg>
+<status status="PASS" starttime="20220308 16:55:31.195" endtime="20220308 16:55:31.257"/>
+</kw>
+<kw name="Click Link" library="SeleniumLibrary">
+<arg>Login With Username</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<msg timestamp="20220308 16:55:31.261" level="INFO">Clicking link 'Login With Username'.</msg>
+<status status="PASS" starttime="20220308 16:55:31.261" endtime="20220308 16:55:31.608"/>
+</kw>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>id:username</arg>
+<arg>${User_Name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220308 16:55:31.608" level="INFO">Typing text 'drseema.shrivastava@yopmail.com' into text field 'id:username'.</msg>
+<status status="PASS" starttime="20220308 16:55:31.608" endtime="20220308 16:55:31.725"/>
+</kw>
+<kw name="Input Password" library="SeleniumLibrary">
+<arg>id:password</arg>
+<arg>${Password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<msg timestamp="20220308 16:55:31.725" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg timestamp="20220308 16:55:31.757" level="INFO">Temporally setting log level to: NONE</msg>
+<msg timestamp="20220308 16:55:31.811" level="INFO">Log level changed from NONE to INFO.</msg>
+<status status="PASS" starttime="20220308 16:55:31.725" endtime="20220308 16:55:31.811"/>
+</kw>
+<kw name="Get Value From User" library="Dialogs">
+<var>${Captcha}</var>
+<arg>Enter Captcha</arg>
+<doc>Pauses test execution and asks user to input a value.</doc>
+<msg timestamp="20220308 16:55:36.520" level="INFO">${Captcha} = 32</msg>
+<status status="PASS" starttime="20220308 16:55:31.811" endtime="20220308 16:55:36.520"/>
+</kw>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>id=captcha</arg>
+<arg>${Captcha}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220308 16:55:36.521" level="INFO">Typing text '32' into text field 'id=captcha'.</msg>
+<status status="PASS" starttime="20220308 16:55:36.521" endtime="20220308 16:55:36.636"/>
+</kw>
+<status status="PASS" starttime="20220308 16:55:28.188" endtime="20220308 16:55:36.636"/>
+</kw>
+<kw name="Wait until it checks and allows to login">
+<arg>${Employee_Dashboard}</arg>
+<kw name="Click Button" library="SeleniumLibrary">
+<arg>Login</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<msg timestamp="20220308 16:55:36.636" level="INFO">Clicking button 'Login'.</msg>
+<status status="PASS" starttime="20220308 16:55:36.636" endtime="20220308 16:55:36.718"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>10s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220308 16:55:46.732" level="INFO">Slept 10 seconds</msg>
+<status status="PASS" starttime="20220308 16:55:36.718" endtime="20220308 16:55:46.732"/>
+</kw>
+<kw name="Element Text Should Be" library="SeleniumLibrary">
+<arg>${element}</arg>
+<arg>Employee Dashboard</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<msg timestamp="20220308 16:55:46.732" level="INFO">Verifying element 'css:.breadcrumb-elements' contains exact text 'Employee Dashboard'.</msg>
+<status status="PASS" starttime="20220308 16:55:46.732" endtime="20220308 16:55:46.766"/>
+</kw>
+<status status="PASS" starttime="20220308 16:55:36.636" endtime="20220308 16:55:46.766"/>
+</kw>
+<kw name="Go to Module &gt;&gt; Annual Property Return (APR) Panel">
+<kw name="Click Link" library="SeleniumLibrary">
+<arg>Module</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<msg timestamp="20220308 16:55:46.766" level="INFO">Clicking link 'Module'.</msg>
+<status status="PASS" starttime="20220308 16:55:46.766" endtime="20220308 16:55:46.835"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220308 16:55:49.856" level="INFO">Slept 3 seconds</msg>
+<status status="PASS" starttime="20220308 16:55:46.835" endtime="20220308 16:55:49.856"/>
+</kw>
+<kw name="Click Link" library="SeleniumLibrary">
+<arg>Annual Property Return (APR)</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<msg timestamp="20220308 16:55:49.856" level="INFO">Clicking link 'Annual Property Return (APR)'.</msg>
+<status status="PASS" starttime="20220308 16:55:49.856" endtime="20220308 16:55:50.158"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>10s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220308 16:56:00.171" level="INFO">Slept 10 seconds</msg>
+<status status="PASS" starttime="20220308 16:55:50.158" endtime="20220308 16:56:00.172"/>
+</kw>
+<kw name="Get Element Count" library="SeleniumLibrary">
+<var>${Record_Count}</var>
+<arg>${Records_element}</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<msg timestamp="20220308 16:56:00.188" level="INFO">${Record_Count} = 1</msg>
+<status status="PASS" starttime="20220308 16:56:00.172" endtime="20220308 16:56:00.188"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>${Record_Count}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20220308 16:56:00.188" level="INFO">1</msg>
+<status status="PASS" starttime="20220308 16:56:00.188" endtime="20220308 16:56:00.188"/>
+</kw>
+<kw name="Evaluate" library="BuiltIn">
+<var>${Index}</var>
+<arg>${Record_Count}+1</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<msg timestamp="20220308 16:56:00.188" level="INFO">${Index} = 2</msg>
+<status status="PASS" starttime="20220308 16:56:00.188" endtime="20220308 16:56:00.188"/>
+</kw>
+<kw name="Set Global Variable" library="BuiltIn">
+<arg>${Index}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<msg timestamp="20220308 16:56:00.188" level="INFO">${Index} = 2</msg>
+<status status="PASS" starttime="20220308 16:56:00.188" endtime="20220308 16:56:00.188"/>
+</kw>
+<status status="PASS" starttime="20220308 16:55:46.766" endtime="20220308 16:56:00.188"/>
+</kw>
+<kw name="Fill the APR form">
+<arg>${State_Name}</arg>
+<arg>${Property_Address}</arg>
+<arg>${Property_Type}</arg>
+<arg>${Land_in_square_feet}</arg>
+<arg>${Current_Value}</arg>
+<arg>${Type_Of_Ownership}</arg>
+<arg>${Name_of_land_owner}</arg>
+<arg>${Relationship_with_the_land_owner}</arg>
+<arg>${Other}</arg>
+<arg>${Type_Of_Purchase}</arg>
+<arg>${Vendor_Name}</arg>
+<arg>${Annual Income}</arg>
+<arg>${Accusation}</arg>
+<arg>${File_Name}</arg>
+<kw name="Select From List By Value" library="SeleniumLibrary">
+<arg>StateId</arg>
+<arg>${State_Name}</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<msg timestamp="20220308 16:56:00.188" level="INFO">Selecting options from selection list 'StateId' by value number:23.</msg>
+<status status="PASS" starttime="20220308 16:56:00.188" endtime="20220308 16:56:00.279"/>
+</kw>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>PropertyAddress</arg>
+<arg>${Property_Address}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220308 16:56:00.279" level="INFO">Typing text 'Test Address' into text field 'PropertyAddress'.</msg>
+<status status="PASS" starttime="20220308 16:56:00.279" endtime="20220308 16:56:00.414"/>
+</kw>
+<kw name="Select From List By Value" library="SeleniumLibrary">
+<arg>AreaType</arg>
+<arg>${Property_Type}</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<msg timestamp="20220308 16:56:00.414" level="INFO">Selecting options from selection list 'AreaType' by value Commercial.</msg>
+<status status="PASS" starttime="20220308 16:56:00.414" endtime="20220308 16:56:00.514"/>
+</kw>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>Area</arg>
+<arg>${Land_in_square_feet}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220308 16:56:00.514" level="INFO">Typing text '5000' into text field 'Area'.</msg>
+<status status="PASS" starttime="20220308 16:56:00.514" endtime="20220308 16:56:00.663"/>
+</kw>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>CurrentValue</arg>
+<arg>${Current_Value}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220308 16:56:00.663" level="INFO">Typing text '9500000' into text field 'CurrentValue'.</msg>
+<status status="PASS" starttime="20220308 16:56:00.663" endtime="20220308 16:56:00.768"/>
+</kw>
+<kw name="Select From List By Value" library="SeleniumLibrary">
+<arg>ddlonedtype</arg>
+<arg>${Type_Of_Ownership}</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<msg timestamp="20220308 16:56:00.768" level="INFO">Selecting options from selection list 'ddlonedtype' by value True.</msg>
+<status status="PASS" starttime="20220308 16:56:00.768" endtime="20220308 16:56:00.845"/>
+</kw>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>Owner</arg>
+<arg>${Name_of_land_owner}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220308 16:56:00.847" level="INFO">Typing text 'Test My Name' into text field 'Owner'.</msg>
+<status status="PASS" starttime="20220308 16:56:00.847" endtime="20220308 16:56:00.967"/>
+</kw>
+<kw name="Select From List By Value" library="SeleniumLibrary">
+<arg>Relationship_Id</arg>
+<arg>${Relationship_with_the_land_owner}</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<msg timestamp="20220308 16:56:00.967" level="INFO">Selecting options from selection list 'Relationship_Id' by value .</msg>
+<status status="PASS" starttime="20220308 16:56:00.967" endtime="20220308 16:56:01.015"/>
+</kw>
+<if>
+<branch type="IF" condition="'${Relationship_with_the_land_owner}' == '8'">
+<kw name="Wait Until Element Is Visible" library="SeleniumLibrary">
+<arg>OtherRelation</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="NOT RUN" starttime="20220308 16:56:01.015" endtime="20220308 16:56:01.015"/>
+</kw>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>OtherRelation</arg>
+<arg>${Other}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="NOT RUN" starttime="20220308 16:56:01.015" endtime="20220308 16:56:01.015"/>
+</kw>
+<status status="NOT RUN" starttime="20220308 16:56:01.015" endtime="20220308 16:56:01.015"/>
+</branch>
+<status status="PASS" starttime="20220308 16:56:01.015" endtime="20220308 16:56:01.015"/>
+</if>
+<kw name="Select From List By Value" library="SeleniumLibrary">
+<arg>ddlpurchasetype</arg>
+<arg>${Type_Of_Purchase}</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<msg timestamp="20220308 16:56:01.015" level="INFO">Selecting options from selection list 'ddlpurchasetype' by value Purchased.</msg>
+<status status="PASS" starttime="20220308 16:56:01.015" endtime="20220308 16:56:01.125"/>
+</kw>
+<kw name="Execute Manual Step" library="Dialogs">
+<arg>Select Date Manually.</arg>
+<doc>Pauses test execution until user sets the keyword status.</doc>
+<status status="PASS" starttime="20220308 16:56:01.125" endtime="20220308 16:56:10.836"/>
+</kw>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>VendorName</arg>
+<arg>${Vendor_Name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220308 16:56:10.839" level="INFO">Typing text 'Test Vendor Name' into text field 'VendorName'.</msg>
+<status status="PASS" starttime="20220308 16:56:10.836" endtime="20220308 16:56:10.972"/>
+</kw>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>AnnualEarnings</arg>
+<arg>${Annual Income}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220308 16:56:10.972" level="INFO">Typing text '3500000' into text field 'AnnualEarnings'.</msg>
+<status status="PASS" starttime="20220308 16:56:10.972" endtime="20220308 16:56:11.087"/>
+</kw>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>Conviction</arg>
+<arg>${Accusation}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220308 16:56:11.095" level="INFO">Typing text 'Test' into text field 'Conviction'.</msg>
+<status status="PASS" starttime="20220308 16:56:11.087" endtime="20220308 16:56:11.186"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220308 16:56:14.207" level="INFO">Slept 3 seconds</msg>
+<status status="PASS" starttime="20220308 16:56:11.186" endtime="20220308 16:56:14.208"/>
+</kw>
+<kw name="Directory Should Exist" library="OperatingSystem">
+<arg>D:\Map_IT/eHRMS</arg>
+<doc>Fails unless the given path points to an existing directory.</doc>
+<msg timestamp="20220308 16:56:14.208" level="INFO" html="true">Directory '&lt;a href="file://D:\Map_IT\eHRMS"&gt;D:\Map_IT\eHRMS&lt;/a&gt;' exists.</msg>
+<status status="PASS" starttime="20220308 16:56:14.208" endtime="20220308 16:56:14.208"/>
+</kw>
+<kw name="File Should Exist" library="OperatingSystem">
+<arg>D:\Map_IT/eHRMS/${File_Name}</arg>
+<doc>Fails unless the given ``path`` points to an existing file.</doc>
+<msg timestamp="20220308 16:56:14.208" level="INFO" html="true">File '&lt;a href="file://D:\Map_IT\eHRMS\sample.pdf"&gt;D:\Map_IT\eHRMS\sample.pdf&lt;/a&gt;' exists.</msg>
+<status status="PASS" starttime="20220308 16:56:14.208" endtime="20220308 16:56:14.208"/>
+</kw>
+<kw name="Choose File" library="SeleniumLibrary">
+<arg>FileofPage</arg>
+<arg>D:/Map_IT/eHRMS/${File_Name}</arg>
+<doc>Inputs the ``file_path`` into the file input field ``locator``.</doc>
+<msg timestamp="20220308 16:56:14.208" level="INFO">Sending D:\Map_IT\eHRMS\sample.pdf to browser.</msg>
+<status status="PASS" starttime="20220308 16:56:14.208" endtime="20220308 16:56:14.264"/>
+</kw>
+<status status="PASS" starttime="20220308 16:56:00.188" endtime="20220308 16:56:14.265"/>
+</kw>
+<kw name="click on save button to submit the form">
+<kw name="Click Button" library="SeleniumLibrary">
+<arg>Save</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<msg timestamp="20220308 16:56:14.265" level="INFO">Clicking button 'Save'.</msg>
+<status status="PASS" starttime="20220308 16:56:14.265" endtime="20220308 16:56:14.341"/>
+</kw>
+<kw name="Wait Until Element Is Visible" library="SeleniumLibrary">
+<arg>css:.swal2-popup</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" starttime="20220308 16:56:14.341" endtime="20220308 16:56:14.797"/>
+</kw>
+<kw name="Element Text Should Be" library="SeleniumLibrary">
+<arg>xpath:(//*[@class='swal2-title'])</arg>
+<arg>Success</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<msg timestamp="20220308 16:56:14.797" level="INFO">Verifying element 'xpath:(//*[@class='swal2-title'])' contains exact text 'Success'.</msg>
+<status status="PASS" starttime="20220308 16:56:14.797" endtime="20220308 16:56:14.830"/>
+</kw>
+<kw name="Element Text Should Be" library="SeleniumLibrary">
+<arg>xpath:(//*[@class='swal2-content'])</arg>
+<arg>Annual Property Return Detail Added successfully!</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<msg timestamp="20220308 16:56:14.830" level="INFO">Verifying element 'xpath:(//*[@class='swal2-content'])' contains exact text 'Annual Property Return Detail Added successfully!'.</msg>
+<status status="PASS" starttime="20220308 16:56:14.830" endtime="20220308 16:56:14.863"/>
+</kw>
+<kw name="Click Button" library="SeleniumLibrary">
+<arg>Ok</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<msg timestamp="20220308 16:56:14.863" level="INFO">Clicking button 'Ok'.</msg>
+<status status="PASS" starttime="20220308 16:56:14.863" endtime="20220308 16:56:15.824"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220308 16:56:18.829" level="INFO">Slept 3 seconds</msg>
+<status status="PASS" starttime="20220308 16:56:15.828" endtime="20220308 16:56:18.829"/>
+</kw>
+<status status="PASS" starttime="20220308 16:56:14.265" endtime="20220308 16:56:18.829"/>
+</kw>
+<kw name="Verify newly added record">
+<kw name="Get Element Count" library="SeleniumLibrary">
+<var>${Record_Count}</var>
+<arg>${Records_element}</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<msg timestamp="20220308 16:56:18.845" level="INFO">${Record_Count} = 2</msg>
+<status status="PASS" starttime="20220308 16:56:18.829" endtime="20220308 16:56:18.845"/>
+</kw>
+<if>
+<branch type="IF" condition="${Record_Count} == ${Index}">
+<kw name="Pass Execution" library="BuiltIn">
+<arg>Record added successfully.</arg>
+<doc>Skips rest of the current test, setup, or teardown with PASS status.</doc>
+<msg timestamp="20220308 16:56:18.845" level="INFO">Execution passed with message:
+Record added successfully.</msg>
+<status status="PASS" starttime="20220308 16:56:18.845" endtime="20220308 16:56:18.845"/>
+</kw>
+<status status="PASS" starttime="20220308 16:56:18.845" endtime="20220308 16:56:18.845"/>
+</branch>
+<status status="PASS" starttime="20220308 16:56:18.845" endtime="20220308 16:56:18.845"/>
+</if>
+<status status="PASS" starttime="20220308 16:56:18.829" endtime="20220308 16:56:18.845"/>
+</kw>
+<status status="PASS" starttime="20220308 16:55:28.187" endtime="20220308 16:56:18.845"/>
+</kw>
+<kw name="Close the Browser Session" library="Resource" type="TEARDOWN">
+<kw name="Close Browser" library="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" starttime="20220308 16:56:18.845" endtime="20220308 16:56:20.999"/>
+</kw>
+<status status="PASS" starttime="20220308 16:56:18.845" endtime="20220308 16:56:20.999"/>
+</kw>
+<status status="PASS" starttime="20220308 16:55:25.922" endtime="20220308 16:56:20.999">Record added successfully.</status>
+</test>
+<test id="s1-t3" name="Fill the APR form by providing 'Type Of Ownership' as 'Other' &amp; 'Relationship with the land owner' as 'Other' and submit">
+<kw name="Open the browser with the eHRMS url" library="Resource" type="SETUP">
+<kw name="Open Browser" library="SeleniumLibrary">
+<arg>${URL}</arg>
+<arg>${Browser}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<msg timestamp="20220308 16:56:20.999" level="INFO">Opening browser 'Chrome' to base url 'https://sarabhai-coe.mapit.gov.in/eHRMS_Test/main/Home/Index'.</msg>
+<status status="PASS" starttime="20220308 16:56:20.999" endtime="20220308 16:56:24.429"/>
+</kw>
+<status status="PASS" starttime="20220308 16:56:20.999" endtime="20220308 16:56:24.429"/>
+</kw>
+<kw name="Fill the APR form and submit">
+<arg>drseema.shrivastava@yopmail.com</arg>
+<arg>Mapit@123</arg>
+<arg>number:23</arg>
+<arg>Test Address</arg>
+<arg>Residential</arg>
+<arg>5000</arg>
+<arg>7595000</arg>
+<arg>False</arg>
+<arg>Test Owner Name</arg>
+<arg>8</arg>
+<arg>Test Other Owner Name</arg>
+<arg>Purchased</arg>
+<arg>Test Vendor Name</arg>
+<arg>3500000</arg>
+<arg>Test</arg>
+<arg>sample.pdf</arg>
+<kw name="Fill the login Form">
+<arg>${User_Name}</arg>
+<arg>${Password}</arg>
+<kw name="Sleep" library="BuiltIn">
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220308 16:56:27.433" level="INFO">Slept 3 seconds</msg>
+<status status="PASS" starttime="20220308 16:56:24.430" endtime="20220308 16:56:27.433"/>
+</kw>
+<kw name="Click Button" library="SeleniumLibrary">
+<arg>Login</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<msg timestamp="20220308 16:56:27.434" level="INFO">Clicking button 'Login'.</msg>
+<status status="PASS" starttime="20220308 16:56:27.433" endtime="20220308 16:56:27.501"/>
+</kw>
+<kw name="Click Link" library="SeleniumLibrary">
+<arg>Login With Username</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<msg timestamp="20220308 16:56:27.502" level="INFO">Clicking link 'Login With Username'.</msg>
+<status status="PASS" starttime="20220308 16:56:27.501" endtime="20220308 16:56:27.932"/>
+</kw>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>id:username</arg>
+<arg>${User_Name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220308 16:56:27.933" level="INFO">Typing text 'drseema.shrivastava@yopmail.com' into text field 'id:username'.</msg>
+<status status="PASS" starttime="20220308 16:56:27.932" endtime="20220308 16:56:28.064"/>
+</kw>
+<kw name="Input Password" library="SeleniumLibrary">
+<arg>id:password</arg>
+<arg>${Password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<msg timestamp="20220308 16:56:28.064" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg timestamp="20220308 16:56:28.101" level="INFO">Temporally setting log level to: NONE</msg>
+<msg timestamp="20220308 16:56:28.151" level="INFO">Log level changed from NONE to INFO.</msg>
+<status status="PASS" starttime="20220308 16:56:28.064" endtime="20220308 16:56:28.151"/>
+</kw>
+<kw name="Get Value From User" library="Dialogs">
+<var>${Captcha}</var>
+<arg>Enter Captcha</arg>
+<doc>Pauses test execution and asks user to input a value.</doc>
+<msg timestamp="20220308 16:56:32.265" level="INFO">${Captcha} = 49</msg>
+<status status="PASS" starttime="20220308 16:56:28.151" endtime="20220308 16:56:32.265"/>
+</kw>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>id=captcha</arg>
+<arg>${Captcha}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220308 16:56:32.266" level="INFO">Typing text '49' into text field 'id=captcha'.</msg>
+<status status="PASS" starttime="20220308 16:56:32.266" endtime="20220308 16:56:32.366"/>
+</kw>
+<status status="PASS" starttime="20220308 16:56:24.430" endtime="20220308 16:56:32.366"/>
+</kw>
+<kw name="Wait until it checks and allows to login">
+<arg>${Employee_Dashboard}</arg>
+<kw name="Click Button" library="SeleniumLibrary">
+<arg>Login</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<msg timestamp="20220308 16:56:32.366" level="INFO">Clicking button 'Login'.</msg>
+<status status="PASS" starttime="20220308 16:56:32.366" endtime="20220308 16:56:32.455"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>10s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220308 16:56:42.457" level="INFO">Slept 10 seconds</msg>
+<status status="PASS" starttime="20220308 16:56:32.455" endtime="20220308 16:56:42.457"/>
+</kw>
+<kw name="Element Text Should Be" library="SeleniumLibrary">
+<arg>${element}</arg>
+<arg>Employee Dashboard</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<msg timestamp="20220308 16:56:42.457" level="INFO">Verifying element 'css:.breadcrumb-elements' contains exact text 'Employee Dashboard'.</msg>
+<status status="PASS" starttime="20220308 16:56:42.457" endtime="20220308 16:56:42.473"/>
+</kw>
+<status status="PASS" starttime="20220308 16:56:32.366" endtime="20220308 16:56:42.473"/>
+</kw>
+<kw name="Go to Module &gt;&gt; Annual Property Return (APR) Panel">
+<kw name="Click Link" library="SeleniumLibrary">
+<arg>Module</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<msg timestamp="20220308 16:56:42.473" level="INFO">Clicking link 'Module'.</msg>
+<status status="PASS" starttime="20220308 16:56:42.473" endtime="20220308 16:56:42.549"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220308 16:56:45.561" level="INFO">Slept 3 seconds</msg>
+<status status="PASS" starttime="20220308 16:56:42.549" endtime="20220308 16:56:45.562"/>
+</kw>
+<kw name="Click Link" library="SeleniumLibrary">
+<arg>Annual Property Return (APR)</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<msg timestamp="20220308 16:56:45.562" level="INFO">Clicking link 'Annual Property Return (APR)'.</msg>
+<status status="PASS" starttime="20220308 16:56:45.562" endtime="20220308 16:56:45.864"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>10s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220308 16:56:55.868" level="INFO">Slept 10 seconds</msg>
+<status status="PASS" starttime="20220308 16:56:45.864" endtime="20220308 16:56:55.868"/>
+</kw>
+<kw name="Get Element Count" library="SeleniumLibrary">
+<var>${Record_Count}</var>
+<arg>${Records_element}</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<msg timestamp="20220308 16:56:55.888" level="INFO">${Record_Count} = 2</msg>
+<status status="PASS" starttime="20220308 16:56:55.868" endtime="20220308 16:56:55.888"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>${Record_Count}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20220308 16:56:55.888" level="INFO">2</msg>
+<status status="PASS" starttime="20220308 16:56:55.888" endtime="20220308 16:56:55.888"/>
+</kw>
+<kw name="Evaluate" library="BuiltIn">
+<var>${Index}</var>
+<arg>${Record_Count}+1</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<msg timestamp="20220308 16:56:55.888" level="INFO">${Index} = 3</msg>
+<status status="PASS" starttime="20220308 16:56:55.888" endtime="20220308 16:56:55.888"/>
+</kw>
+<kw name="Set Global Variable" library="BuiltIn">
+<arg>${Index}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<msg timestamp="20220308 16:56:55.888" level="INFO">${Index} = 3</msg>
+<status status="PASS" starttime="20220308 16:56:55.888" endtime="20220308 16:56:55.888"/>
+</kw>
+<status status="PASS" starttime="20220308 16:56:42.473" endtime="20220308 16:56:55.888"/>
+</kw>
+<kw name="Fill the APR form">
+<arg>${State_Name}</arg>
+<arg>${Property_Address}</arg>
+<arg>${Property_Type}</arg>
+<arg>${Land_in_square_feet}</arg>
+<arg>${Current_Value}</arg>
+<arg>${Type_Of_Ownership}</arg>
+<arg>${Name_of_land_owner}</arg>
+<arg>${Relationship_with_the_land_owner}</arg>
+<arg>${Other}</arg>
+<arg>${Type_Of_Purchase}</arg>
+<arg>${Vendor_Name}</arg>
+<arg>${Annual Income}</arg>
+<arg>${Accusation}</arg>
+<arg>${File_Name}</arg>
+<kw name="Select From List By Value" library="SeleniumLibrary">
+<arg>StateId</arg>
+<arg>${State_Name}</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<msg timestamp="20220308 16:56:55.888" level="INFO">Selecting options from selection list 'StateId' by value number:23.</msg>
+<status status="PASS" starttime="20220308 16:56:55.888" endtime="20220308 16:56:55.971"/>
+</kw>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>PropertyAddress</arg>
+<arg>${Property_Address}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220308 16:56:55.971" level="INFO">Typing text 'Test Address' into text field 'PropertyAddress'.</msg>
+<status status="PASS" starttime="20220308 16:56:55.971" endtime="20220308 16:56:56.096"/>
+</kw>
+<kw name="Select From List By Value" library="SeleniumLibrary">
+<arg>AreaType</arg>
+<arg>${Property_Type}</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<msg timestamp="20220308 16:56:56.097" level="INFO">Selecting options from selection list 'AreaType' by value Residential.</msg>
+<status status="PASS" starttime="20220308 16:56:56.097" endtime="20220308 16:56:56.165"/>
+</kw>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>Area</arg>
+<arg>${Land_in_square_feet}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220308 16:56:56.173" level="INFO">Typing text '5000' into text field 'Area'.</msg>
+<status status="PASS" starttime="20220308 16:56:56.173" endtime="20220308 16:56:56.274"/>
+</kw>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>CurrentValue</arg>
+<arg>${Current_Value}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220308 16:56:56.282" level="INFO">Typing text '7595000' into text field 'CurrentValue'.</msg>
+<status status="PASS" starttime="20220308 16:56:56.274" endtime="20220308 16:56:56.386"/>
+</kw>
+<kw name="Select From List By Value" library="SeleniumLibrary">
+<arg>ddlonedtype</arg>
+<arg>${Type_Of_Ownership}</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<msg timestamp="20220308 16:56:56.386" level="INFO">Selecting options from selection list 'ddlonedtype' by value False.</msg>
+<status status="PASS" starttime="20220308 16:56:56.386" endtime="20220308 16:56:56.463"/>
+</kw>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>Owner</arg>
+<arg>${Name_of_land_owner}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220308 16:56:56.463" level="INFO">Typing text 'Test Owner Name' into text field 'Owner'.</msg>
+<status status="PASS" starttime="20220308 16:56:56.463" endtime="20220308 16:56:56.587"/>
+</kw>
+<kw name="Select From List By Value" library="SeleniumLibrary">
+<arg>Relationship_Id</arg>
+<arg>${Relationship_with_the_land_owner}</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<msg timestamp="20220308 16:56:56.595" level="INFO">Selecting options from selection list 'Relationship_Id' by value 8.</msg>
+<status status="PASS" starttime="20220308 16:56:56.587" endtime="20220308 16:56:56.680"/>
+</kw>
+<if>
+<branch type="IF" condition="'${Relationship_with_the_land_owner}' == '8'">
+<kw name="Wait Until Element Is Visible" library="SeleniumLibrary">
+<arg>OtherRelation</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" starttime="20220308 16:56:56.680" endtime="20220308 16:56:56.705"/>
+</kw>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>OtherRelation</arg>
+<arg>${Other}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220308 16:56:56.705" level="INFO">Typing text 'Test Other Owner Name' into text field 'OtherRelation'.</msg>
+<status status="PASS" starttime="20220308 16:56:56.705" endtime="20220308 16:56:56.828"/>
+</kw>
+<status status="PASS" starttime="20220308 16:56:56.680" endtime="20220308 16:56:56.828"/>
+</branch>
+<status status="PASS" starttime="20220308 16:56:56.680" endtime="20220308 16:56:56.828"/>
+</if>
+<kw name="Select From List By Value" library="SeleniumLibrary">
+<arg>ddlpurchasetype</arg>
+<arg>${Type_Of_Purchase}</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<msg timestamp="20220308 16:56:56.836" level="INFO">Selecting options from selection list 'ddlpurchasetype' by value Purchased.</msg>
+<status status="PASS" starttime="20220308 16:56:56.828" endtime="20220308 16:56:56.906"/>
+</kw>
+<kw name="Execute Manual Step" library="Dialogs">
+<arg>Select Date Manually.</arg>
+<doc>Pauses test execution until user sets the keyword status.</doc>
+<status status="PASS" starttime="20220308 16:56:56.906" endtime="20220308 16:57:06.535"/>
+</kw>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>VendorName</arg>
+<arg>${Vendor_Name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220308 16:57:06.537" level="INFO">Typing text 'Test Vendor Name' into text field 'VendorName'.</msg>
+<status status="PASS" starttime="20220308 16:57:06.536" endtime="20220308 16:57:06.669"/>
+</kw>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>AnnualEarnings</arg>
+<arg>${Annual Income}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220308 16:57:06.671" level="INFO">Typing text '3500000' into text field 'AnnualEarnings'.</msg>
+<status status="PASS" starttime="20220308 16:57:06.669" endtime="20220308 16:57:06.807"/>
+</kw>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>Conviction</arg>
+<arg>${Accusation}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220308 16:57:06.807" level="INFO">Typing text 'Test' into text field 'Conviction'.</msg>
+<status status="PASS" starttime="20220308 16:57:06.807" endtime="20220308 16:57:06.916"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220308 16:57:09.921" level="INFO">Slept 3 seconds</msg>
+<status status="PASS" starttime="20220308 16:57:06.916" endtime="20220308 16:57:09.921"/>
+</kw>
+<kw name="Directory Should Exist" library="OperatingSystem">
+<arg>D:\Map_IT/eHRMS</arg>
+<doc>Fails unless the given path points to an existing directory.</doc>
+<msg timestamp="20220308 16:57:09.921" level="INFO" html="true">Directory '&lt;a href="file://D:\Map_IT\eHRMS"&gt;D:\Map_IT\eHRMS&lt;/a&gt;' exists.</msg>
+<status status="PASS" starttime="20220308 16:57:09.921" endtime="20220308 16:57:09.921"/>
+</kw>
+<kw name="File Should Exist" library="OperatingSystem">
+<arg>D:\Map_IT/eHRMS/${File_Name}</arg>
+<doc>Fails unless the given ``path`` points to an existing file.</doc>
+<msg timestamp="20220308 16:57:09.921" level="INFO" html="true">File '&lt;a href="file://D:\Map_IT\eHRMS\sample.pdf"&gt;D:\Map_IT\eHRMS\sample.pdf&lt;/a&gt;' exists.</msg>
+<status status="PASS" starttime="20220308 16:57:09.921" endtime="20220308 16:57:09.921"/>
+</kw>
+<kw name="Choose File" library="SeleniumLibrary">
+<arg>FileofPage</arg>
+<arg>D:/Map_IT/eHRMS/${File_Name}</arg>
+<doc>Inputs the ``file_path`` into the file input field ``locator``.</doc>
+<msg timestamp="20220308 16:57:09.921" level="INFO">Sending D:\Map_IT\eHRMS\sample.pdf to browser.</msg>
+<status status="PASS" starttime="20220308 16:57:09.921" endtime="20220308 16:57:09.968"/>
+</kw>
+<status status="PASS" starttime="20220308 16:56:55.888" endtime="20220308 16:57:09.969"/>
+</kw>
+<kw name="click on save button to submit the form">
+<kw name="Click Button" library="SeleniumLibrary">
+<arg>Save</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<msg timestamp="20220308 16:57:09.969" level="INFO">Clicking button 'Save'.</msg>
+<status status="PASS" starttime="20220308 16:57:09.969" endtime="20220308 16:57:10.052"/>
+</kw>
+<kw name="Wait Until Element Is Visible" library="SeleniumLibrary">
+<arg>css:.swal2-popup</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" starttime="20220308 16:57:10.052" endtime="20220308 16:57:10.732"/>
+</kw>
+<kw name="Element Text Should Be" library="SeleniumLibrary">
+<arg>xpath:(//*[@class='swal2-title'])</arg>
+<arg>Success</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<msg timestamp="20220308 16:57:10.732" level="INFO">Verifying element 'xpath:(//*[@class='swal2-title'])' contains exact text 'Success'.</msg>
+<status status="PASS" starttime="20220308 16:57:10.732" endtime="20220308 16:57:10.776"/>
+</kw>
+<kw name="Element Text Should Be" library="SeleniumLibrary">
+<arg>xpath:(//*[@class='swal2-content'])</arg>
+<arg>Annual Property Return Detail Added successfully!</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<msg timestamp="20220308 16:57:10.776" level="INFO">Verifying element 'xpath:(//*[@class='swal2-content'])' contains exact text 'Annual Property Return Detail Added successfully!'.</msg>
+<status status="PASS" starttime="20220308 16:57:10.776" endtime="20220308 16:57:10.808"/>
+</kw>
+<kw name="Click Button" library="SeleniumLibrary">
+<arg>Ok</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<msg timestamp="20220308 16:57:10.808" level="INFO">Clicking button 'Ok'.</msg>
+<status status="PASS" starttime="20220308 16:57:10.808" endtime="20220308 16:57:11.707"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220308 16:57:14.709" level="INFO">Slept 3 seconds</msg>
+<status status="PASS" starttime="20220308 16:57:11.707" endtime="20220308 16:57:14.709"/>
+</kw>
+<status status="PASS" starttime="20220308 16:57:09.969" endtime="20220308 16:57:14.709"/>
+</kw>
+<kw name="Verify newly added record">
+<kw name="Get Element Count" library="SeleniumLibrary">
+<var>${Record_Count}</var>
+<arg>${Records_element}</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<msg timestamp="20220308 16:57:14.709" level="INFO">${Record_Count} = 3</msg>
+<status status="PASS" starttime="20220308 16:57:14.709" endtime="20220308 16:57:14.724"/>
+</kw>
+<if>
+<branch type="IF" condition="${Record_Count} == ${Index}">
+<kw name="Pass Execution" library="BuiltIn">
+<arg>Record added successfully.</arg>
+<doc>Skips rest of the current test, setup, or teardown with PASS status.</doc>
+<msg timestamp="20220308 16:57:14.724" level="INFO">Execution passed with message:
+Record added successfully.</msg>
+<status status="PASS" starttime="20220308 16:57:14.724" endtime="20220308 16:57:14.727"/>
+</kw>
+<status status="PASS" starttime="20220308 16:57:14.724" endtime="20220308 16:57:14.727"/>
+</branch>
+<status status="PASS" starttime="20220308 16:57:14.724" endtime="20220308 16:57:14.727"/>
+</if>
+<status status="PASS" starttime="20220308 16:57:14.709" endtime="20220308 16:57:14.727"/>
+</kw>
+<status status="PASS" starttime="20220308 16:56:24.429" endtime="20220308 16:57:14.727"/>
+</kw>
+<kw name="Close the Browser Session" library="Resource" type="TEARDOWN">
+<kw name="Close Browser" library="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" starttime="20220308 16:57:14.727" endtime="20220308 16:57:16.885"/>
+</kw>
+<status status="PASS" starttime="20220308 16:57:14.727" endtime="20220308 16:57:16.886"/>
+</kw>
+<status status="PASS" starttime="20220308 16:56:20.999" endtime="20220308 16:57:16.886">Record added successfully.</status>
+</test>
+<doc>Verify APR Functionality</doc>
+<status status="PASS" starttime="20220308 16:54:35.600" endtime="20220308 16:57:16.886"/>
+</suite>
+<statistics>
+<total>
+<stat pass="3" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat pass="3" fail="0" skip="0" id="s1" name="Valid Data APR">Valid Data APR</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

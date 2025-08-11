@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 5.0a1 (Python 3.10.1 on win32)" generated="20220602 17:00:04.419" rpa="false" schemaversion="3">
+<suite id="s1" name="RobotFramework" source="C:\Users\Dell\PycharmProjects\RobotFramework">
+<suite id="s1-s1" name="Registration Form Testing" source="C:\Users\Dell\PycharmProjects\RobotFramework\Registration_Form_Testing">
+<suite id="s1-s1-s1" name="RegistrationForm" source="C:\Users\Dell\PycharmProjects\RobotFramework\Registration_Form_Testing\RegistrationForm.robot">
+<test id="s1-s1-s1-t1" name="Validate the registration form">
+<kw name="Open the browser with the Registration Form URL" library="Resource" type="SETUP">
+<kw name="Open Browser" library="SeleniumLibrary">
+<arg>${URL}</arg>
+<arg>${Browser}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<msg timestamp="20220602 17:00:06.961" level="INFO">Opening browser 'Chrome' to base url 'https://mytestingthoughts.com/Sample/home.html'.</msg>
+<status status="PASS" starttime="20220602 17:00:06.961" endtime="20220602 17:00:17.609"/>
+</kw>
+<status status="PASS" starttime="20220602 17:00:06.961" endtime="20220602 17:00:17.609"/>
+</kw>
+<kw name="Validate Registration Form Page name">
+<kw name="Wait Until Element Is Visible" library="SeleniumLibrary">
+<arg>h2</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<msg timestamp="20220602 17:00:22.865" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-1.png"&gt;&lt;img src="selenium-screenshot-1.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg timestamp="20220602 17:00:22.866" level="FAIL">Element 'h2' not visible after 5 seconds.</msg>
+<status status="FAIL" starttime="20220602 17:00:17.610" endtime="20220602 17:00:22.893"/>
+</kw>
+<kw name="Get Text" library="SeleniumLibrary">
+<var>${FormPage_Name}</var>
+<arg>h2</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="NOT RUN" starttime="20220602 17:00:22.894" endtime="20220602 17:00:22.894"/>
+</kw>
+<kw name="Element Text Should Be" library="SeleniumLibrary">
+<arg>${FormPage_Name}</arg>
+<arg>Registration Form</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="NOT RUN" starttime="20220602 17:00:22.894" endtime="20220602 17:00:22.894"/>
+</kw>
+<status status="FAIL" starttime="20220602 17:00:17.609" endtime="20220602 17:00:22.894"/>
+</kw>
+<kw name="Close the Browser Session" library="Resource" type="TEARDOWN">
+<kw name="Close Browser" library="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" starttime="20220602 17:00:22.895" endtime="20220602 17:00:26.655"/>
+</kw>
+<status status="PASS" starttime="20220602 17:00:22.895" endtime="20220602 17:00:26.655"/>
+</kw>
+<status status="FAIL" starttime="20220602 17:00:06.960" endtime="20220602 17:00:26.656">Element 'h2' not visible after 5 seconds.</status>
+</test>
+<doc>Validate Registration Form</doc>
+<status status="FAIL" starttime="20220602 17:00:04.663" endtime="20220602 17:00:26.656"/>
+</suite>
+<status status="FAIL" starttime="20220602 17:00:04.639" endtime="20220602 17:00:26.658"/>
+</suite>
+<status status="FAIL" starttime="20220602 17:00:04.450" endtime="20220602 17:00:26.658"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat pass="0" fail="1" skip="0" id="s1" name="RobotFramework">RobotFramework</stat>
+<stat pass="0" fail="1" skip="0" id="s1-s1" name="Registration Form Testing">RobotFramework.Registration Form Testing</stat>
+<stat pass="0" fail="1" skip="0" id="s1-s1-s1" name="RegistrationForm">RobotFramework.Registration Form Testing.RegistrationForm</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

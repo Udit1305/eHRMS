@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 6.0.2 (Python 3.10.1 on win32)" generated="20230428 14:19:38.182" rpa="false" schemaversion="3">
+<suite id="s1" name="Onboard" source="D:\Softwares\Pycharm\RobotFramework\eHRMS\Onboarding\onboard.robot">
+<test id="s1-t1" name="Onboard Employees" line="14">
+<kw name="Open the browser with the eHRMS url" library="Resource" type="SETUP">
+<kw name="Open Browser" library="Selenium2Library">
+<arg>${URL}</arg>
+<arg>${Browser}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<msg timestamp="20230428 14:19:38.408" level="INFO">Opening browser 'Chrome' to base url 'https://sarabhai-coe.mapit.gov.in/eHRMS_Test/Main/'.</msg>
+<status status="PASS" starttime="20230428 14:19:38.408" endtime="20230428 14:19:42.562"/>
+</kw>
+<kw name="Maximize Browser Window" library="Selenium2Library">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" starttime="20230428 14:19:42.562" endtime="20230428 14:19:42.687"/>
+</kw>
+<status status="PASS" starttime="20230428 14:19:38.407" endtime="20230428 14:19:42.687"/>
+</kw>
+<kw name="Login with Operator's Credential">
+<arg>${Dashboard_Name}</arg>
+<kw name="Click Button" library="Selenium2Library">
+<arg>Login</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<msg timestamp="20230428 14:19:42.689" level="INFO">Clicking button 'Login'.</msg>
+<status status="PASS" starttime="20230428 14:19:42.688" endtime="20230428 14:19:42.773"/>
+</kw>
+<kw name="Click Link" library="Selenium2Library">
+<arg>Login With Username</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<msg timestamp="20230428 14:19:42.774" level="INFO">Clicking link 'Login With Username'.</msg>
+<status status="PASS" starttime="20230428 14:19:42.773" endtime="20230428 14:19:43.195"/>
+</kw>
+<kw name="Input Text" library="Selenium2Library">
+<arg>id:username</arg>
+<arg>${User_Name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20230428 14:19:43.196" level="INFO">Typing text 'headclerk2803@yopmail.com' into text field 'id:username'.</msg>
+<status status="PASS" starttime="20230428 14:19:43.195" endtime="20230428 14:19:43.347"/>
+</kw>
+<kw name="Input Password" library="Selenium2Library">
+<arg>id:password</arg>
+<arg>${Password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<msg timestamp="20230428 14:19:43.347" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg timestamp="20230428 14:19:43.375" level="INFO">Temporally setting log level to: NONE</msg>
+<msg timestamp="20230428 14:19:43.420" level="INFO">Log level changed from NONE to INFO.</msg>
+<status status="PASS" starttime="20230428 14:19:43.347" endtime="20230428 14:19:43.420"/>
+</kw>
+<kw name="Get Value From User" library="Dialogs">
+<var>${Captcha}</var>
+<arg>Enter Captcha</arg>
+<doc>Pauses execution and asks user to input a value.</doc>
+<msg timestamp="20230428 14:19:46.357" level="INFO">${Captcha} = 25</msg>
+<status status="PASS" starttime="20230428 14:19:43.420" endtime="20230428 14:19:46.357"/>
+</kw>
+<kw name="Input Text" library="Selenium2Library">
+<arg>id:captcha</arg>
+<arg>${Captcha}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20230428 14:19:46.358" level="INFO">Typing text '25' into text field 'id:captcha'.</msg>
+<status status="PASS" starttime="20230428 14:19:46.357" endtime="20230428 14:19:46.477"/>
+</kw>
+<kw name="Click Button" library="Selenium2Library">
+<arg>Login</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<msg timestamp="20230428 14:19:46.478" level="INFO">Clicking button 'Login'.</msg>
+<status status="PASS" starttime="20230428 14:19:46.477" endtime="20230428 14:19:46.538"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>10s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20230428 14:19:56.545" level="INFO">Slept 10 seconds</msg>
+<status status="PASS" starttime="20230428 14:19:46.539" endtime="20230428 14:19:56.545"/>
+</kw>
+<kw name="Element Text Should Be" library="Selenium2Library">
+<arg>${element}</arg>
+<arg>Employee Dashboard</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<msg timestamp="20230428 14:19:56.546" level="INFO">Verifying element 'css:.breadcrumb-elements' contains exact text 'Employee Dashboard'.</msg>
+<status status="PASS" starttime="20230428 14:19:56.545" endtime="20230428 14:19:56.571"/>
+</kw>
+<status status="PASS" starttime="20230428 14:19:42.688" endtime="20230428 14:19:56.571"/>
+</kw>
+<kw name="Click on Pre Enrollment &gt;&gt; Onboard Employee">
+<kw name="Click Link" library="Selenium2Library">
+<arg>Pre Enrollment</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<msg timestamp="20230428 14:19:56.573" level="INFO">Clicking link 'Pre Enrollment'.</msg>
+<status status="PASS" starttime="20230428 14:19:56.573" endtime="20230428 14:19:56.647"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20230428 14:20:01.648" level="INFO">Slept 5 seconds</msg>
+<status status="PASS" starttime="20230428 14:19:56.647" endtime="20230428 14:20:01.648"/>
+</kw>
+<kw name="Click Link" library="Selenium2Library">
+<arg>Onboard Employee</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<msg timestamp="20230428 14:20:01.649" level="INFO">Clicking link 'Onboard Employee'.</msg>
+<status status="PASS" starttime="20230428 14:20:01.648" endtime="20230428 14:20:03.229"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>10s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20230428 14:20:13.237" level="INFO">Slept 10 seconds</msg>
+<status status="PASS" starttime="20230428 14:20:03.229" endtime="20230428 14:20:13.237"/>
+</kw>
+<status status="PASS" starttime="20230428 14:19:56.573" endtime="20230428 14:20:13.237"/>
+</kw>
+<kw name="Click on &quot;Add New Employee Without Treasury Code&quot; button">
+<kw name="Click Button" library="Selenium2Library">
+<arg>Add New Employee Without Treasury Code</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<msg timestamp="20230428 14:20:13.239" level="INFO">Clicking button 'Add New Employee Without Treasury Code'.</msg>
+<status status="PASS" starttime="20230428 14:20:13.238" endtime="20230428 14:20:14.662"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>18s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20230428 14:20:32.668" level="INFO">Slept 18 seconds</msg>
+<status status="PASS" starttime="20230428 14:20:14.662" endtime="20230428 14:20:32.668"/>
+</kw>
+<status status="PASS" starttime="20230428 14:20:13.238" endtime="20230428 14:20:32.669"/>
+</kw>
+<kw name="Fill the data into Mandatory fields on Personal Details tab">
+<kw name="Input Text" library="Selenium2Library">
+<arg>${First_Name}</arg>
+<arg>TestFirstName1239</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20230428 14:20:32.671" level="INFO">Typing text 'TestFirstName1239' into text field 'xpath:(//*[@name="firstname"])'.</msg>
+<status status="PASS" starttime="20230428 14:20:32.670" endtime="20230428 14:20:32.849"/>
+</kw>
+<kw name="Input Text" library="Selenium2Library">
+<arg>${DOB}</arg>
+<arg>13051991</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20230428 14:20:32.850" level="INFO">Typing text '13051991' into text field 'xpath:(//input[@placeholder="DOB"])'.</msg>
+<status status="PASS" starttime="20230428 14:20:32.849" endtime="20230428 14:20:32.997"/>
+</kw>
+<kw name="Input Text" library="Selenium2Library">
+<arg>${Mobile_Number}</arg>
+<arg>9911974979</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20230428 14:20:32.999" level="INFO">Typing text '9911974979' into text field 'xpath:(//*[@name="mobile"])'.</msg>
+<status status="PASS" starttime="20230428 14:20:32.998" endtime="20230428 14:20:33.247"/>
+</kw>
+<kw name="Input Text" library="Selenium2Library">
+<arg>${Official_Email}</arg>
+<arg>TestFirstName1239@yopmail.com</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20230428 14:20:33.248" level="INFO">Typing text 'TestFirstName1239@yopmail.com' into text field 'xpath:(//*[@name="OfficialEmail_Id"])'.</msg>
+<status status="PASS" starttime="20230428 14:20:33.247" endtime="20230428 14:20:33.586"/>
+</kw>
+<kw name="Click Button" library="Selenium2Library">
+<arg>Save</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<msg timestamp="20230428 14:20:33.586" level="INFO">Clicking button 'Save'.</msg>
+<status status="PASS" starttime="20230428 14:20:33.586" endtime="20230428 14:20:33.694"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20230428 14:20:35.703" level="INFO">Slept 2 seconds</msg>
+<status status="PASS" starttime="20230428 14:20:33.695" endtime="20230428 14:20:35.704"/>
+</kw>
+<kw name="Input Text" library="Selenium2Library">
+<arg>${Password_Field}</arg>
+<arg>${Password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20230428 14:20:35.716" level="INFO">Typing text 'Mapit@123' into text field 'xpath:(//*[@class='swal2-input'])'.</msg>
+<status status="PASS" starttime="20230428 14:20:35.704" endtime="20230428 14:20:35.804"/>
+</kw>
+<kw name="Click Button" library="Selenium2Library">
+<arg>${Submit}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<msg timestamp="20230428 14:20:35.805" level="INFO">Clicking button 'xpath:(//button[@type='button'][normalize-space()='Submit'])'.</msg>
+<status status="PASS" starttime="20230428 14:20:35.805" endtime="20230428 14:20:35.859"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20230428 14:20:37.871" level="INFO">Slept 2 seconds</msg>
+<status status="PASS" starttime="20230428 14:20:35.859" endtime="20230428 14:20:37.871"/>
+</kw>
+<status status="PASS" starttime="20230428 14:20:32.669" endtime="20230428 14:20:37.871"/>
+</kw>
+<kw name="Validate Success Message">
+<arg>${Success_Message}</arg>
+<kw name="Element Text Should Be" library="Selenium2Library">
+<arg>${element}</arg>
+<arg>Employee basic detail saved successfully!</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<msg timestamp="20230428 14:20:37.875" level="INFO">Verifying element 'swal2-content' contains exact text 'Employee basic detail saved successfully!'.</msg>
+<status status="PASS" starttime="20230428 14:20:37.873" endtime="20230428 14:20:37.901"/>
+</kw>
+<kw name="Click Button" library="Selenium2Library">
+<arg>Ok</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<msg timestamp="20230428 14:20:37.902" level="INFO">Clicking button 'Ok'.</msg>
+<status status="PASS" starttime="20230428 14:20:37.901" endtime="20230428 14:20:38.859"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>15s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20230428 14:20:53.873" level="INFO">Slept 15 seconds</msg>
+<status status="PASS" starttime="20230428 14:20:38.859" endtime="20230428 14:20:53.873"/>
+</kw>
+<status status="PASS" starttime="20230428 14:20:37.872" endtime="20230428 14:20:53.873"/>
+</kw>
+<kw name="Fill the data into Mandatory fields on First Appointment tab">
+<kw name="Click Link" library="Selenium2Library">
+<arg>First Appointment</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<msg timestamp="20230428 14:20:53.874" level="INFO">Clicking link 'First Appointment'.</msg>
+<msg timestamp="20230428 14:20:54.035" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-2.png"&gt;&lt;img src="selenium-screenshot-2.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg timestamp="20230428 14:20:54.036" level="FAIL">Link with locator 'First Appointment' not found.</msg>
+<status status="FAIL" starttime="20230428 14:20:53.874" endtime="20230428 14:20:54.038"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>15s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230428 14:20:54.038" endtime="20230428 14:20:54.038"/>
+</kw>
+<status status="FAIL" starttime="20230428 14:20:53.874" endtime="20230428 14:20:54.038"/>
+</kw>
+<status status="FAIL" starttime="20230428 14:19:38.406" endtime="20230428 14:20:54.039">Link with locator 'First Appointment' not found.</status>
+</test>
+<doc>Onboard Employees</doc>
+<status status="FAIL" starttime="20230428 14:19:38.183" endtime="20230428 14:20:54.040"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat pass="0" fail="1" skip="0" id="s1" name="Onboard">Onboard</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

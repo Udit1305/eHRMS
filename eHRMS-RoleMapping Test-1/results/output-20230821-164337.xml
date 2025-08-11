@@ -1,0 +1,2790 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 6.0.2 (Python 3.11.3 on win32)" generated="20230821 16:43:37.949" rpa="false" schemaversion="3">
+<suite id="s1" name="Rolemapping" source="D:\Softwares\Pycharm\RobotFramework\eHRMS\eHRMS-RoleMapping Test-1\tests\rolemapping.robot">
+<test id="s1-t1" name="Provide Departmental Hierarchy &amp; Role Mapping to HOD and below Departments" line="17">
+<kw name="Open the Browser and navigate to Login Panel" library="Common" type="SETUP">
+<kw name="Open Browser" library="SeleniumLibrary">
+<arg>about:blank</arg>
+<arg>${Browser}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<msg timestamp="20230821 16:43:38.405" level="INFO">Opening browser 'Chrome' to base url 'about:blank'.</msg>
+<status status="PASS" starttime="20230821 16:43:38.405" endtime="20230821 16:43:40.910"/>
+</kw>
+<kw name="Maximize Browser Window" library="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" starttime="20230821 16:43:40.910" endtime="20230821 16:43:41.055"/>
+</kw>
+<status status="PASS" starttime="20230821 16:43:38.405" endtime="20230821 16:43:41.056"/>
+</kw>
+<kw name="Given eHRMS-RoleMapping.Perform Login on Panel" library="eHRMS-RoleMapping">
+<arg>${User_Name}</arg>
+<arg>${Password}</arg>
+<kw name="Navigate to eHRMS Portal" library="eHRMS-RoleMapping">
+<kw name="Navigate to eHRMS Home page" library="HomePage">
+<kw name="Go To" library="SeleniumLibrary">
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<msg timestamp="20230821 16:43:41.061" level="INFO">Opening url 'https://sarabhai-coe.mapit.gov.in/eHRMS_Test/Main/'</msg>
+<status status="PASS" starttime="20230821 16:43:41.060" endtime="20230821 16:43:45.855"/>
+</kw>
+<status status="PASS" starttime="20230821 16:43:41.059" endtime="20230821 16:43:45.855"/>
+</kw>
+<kw name="Verify Page loaded" library="HomePage">
+<kw name="Page Should Contain Element" library="SeleniumLibrary">
+<arg>${welcomeMessage}</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<msg timestamp="20230821 16:43:45.874" level="INFO">Current page contains element 'css:.block-title'.</msg>
+<status status="PASS" starttime="20230821 16:43:45.857" endtime="20230821 16:43:45.874"/>
+</kw>
+<kw name="Element Text Should Be" library="SeleniumLibrary">
+<arg>${welcomeMessage}</arg>
+<arg>${welcomeMessageText}</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<msg timestamp="20230821 16:43:45.876" level="INFO">Verifying element 'css:.block-title' contains exact text 'Welcome to eHRMS'.</msg>
+<status status="PASS" starttime="20230821 16:43:45.874" endtime="20230821 16:43:45.922"/>
+</kw>
+<status status="PASS" starttime="20230821 16:43:45.857" endtime="20230821 16:43:45.922"/>
+</kw>
+<status status="PASS" starttime="20230821 16:43:41.058" endtime="20230821 16:43:45.922"/>
+</kw>
+<kw name="Go to Login Options and select Login With User Name option" library="eHRMS-RoleMapping">
+<kw name="Click on Login Option" library="HomePage">
+<kw name="Click Button" library="SeleniumLibrary">
+<arg>${loginOption}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<msg timestamp="20230821 16:43:45.923" level="INFO">Clicking button 'xpath:(//button[@class="btn btn-warning btn-job"])'.</msg>
+<status status="PASS" starttime="20230821 16:43:45.923" endtime="20230821 16:43:46.035"/>
+</kw>
+<status status="PASS" starttime="20230821 16:43:45.922" endtime="20230821 16:43:46.035"/>
+</kw>
+<kw name="Select Login Option: Login With User Name" library="HomePage">
+<kw name="Click Link" library="SeleniumLibrary">
+<arg>${loginWithUserName}</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<msg timestamp="20230821 16:43:46.037" level="INFO">Clicking link '/eHRMS_test/main/Auth/Login'.</msg>
+<status status="PASS" starttime="20230821 16:43:46.036" endtime="20230821 16:43:46.721"/>
+</kw>
+<status status="PASS" starttime="20230821 16:43:46.036" endtime="20230821 16:43:46.721"/>
+</kw>
+<kw name="Verify Page loaded" library="LoginWithUserNamePanel">
+<kw name="Page Should Contain Element" library="SeleniumLibrary">
+<arg>${loginPanelName}</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<msg timestamp="20230821 16:43:46.737" level="INFO">Current page contains element 'xpath:(//div[@class="option-title bg-green "])'.</msg>
+<status status="PASS" starttime="20230821 16:43:46.722" endtime="20230821 16:43:46.737"/>
+</kw>
+<status status="PASS" starttime="20230821 16:43:46.721" endtime="20230821 16:43:46.737"/>
+</kw>
+<status status="PASS" starttime="20230821 16:43:45.922" endtime="20230821 16:43:46.737"/>
+</kw>
+<kw name="Perform Login" library="eHRMS-RoleMapping">
+<arg>${User_Name}</arg>
+<arg>${Password}</arg>
+<kw name="Provide User Name &amp; Password" library="LoginWithUserNamePanel">
+<arg>${userName}</arg>
+<arg>${password}</arg>
+<kw name="Input User Name into the UserName field" library="LoginWithUserNamePanel">
+<arg>${userName}</arg>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>${userNameId}</arg>
+<arg>${userName}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20230821 16:43:46.741" level="INFO">Typing text 'Mapit_Root_Admin' into text field 'username'.</msg>
+<status status="PASS" starttime="20230821 16:43:46.739" endtime="20230821 16:43:46.948"/>
+</kw>
+<status status="PASS" starttime="20230821 16:43:46.739" endtime="20230821 16:43:46.949"/>
+</kw>
+<kw name="Input Password into the Password field" library="LoginWithUserNamePanel">
+<arg>${password}</arg>
+<kw name="Input Password" library="SeleniumLibrary">
+<arg>${passwordId}</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<msg timestamp="20230821 16:43:46.950" level="INFO">Typing password into text field 'password'.</msg>
+<msg timestamp="20230821 16:43:47.005" level="INFO">Temporally setting log level to: NONE</msg>
+<msg timestamp="20230821 16:43:47.098" level="INFO">Log level changed from NONE to INFO.</msg>
+<status status="PASS" starttime="20230821 16:43:46.950" endtime="20230821 16:43:47.098"/>
+</kw>
+<status status="PASS" starttime="20230821 16:43:46.949" endtime="20230821 16:43:47.098"/>
+</kw>
+<status status="PASS" starttime="20230821 16:43:46.738" endtime="20230821 16:43:47.098"/>
+</kw>
+<kw name="Fill Captcha and Login on Panel" library="LoginWithUserNamePanel">
+<kw name="Input Captcha" library="LoginWithUserNamePanel">
+<kw name="Get Value From User" library="Dialogs">
+<var>${Captcha}</var>
+<arg>Enter Captcha</arg>
+<doc>Pauses execution and asks user to input a value.</doc>
+<msg timestamp="20230821 16:43:53.872" level="INFO">${Captcha} = 26</msg>
+<status status="PASS" starttime="20230821 16:43:47.100" endtime="20230821 16:43:53.872"/>
+</kw>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>${CaptchaID}</arg>
+<arg>${Captcha}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20230821 16:43:53.873" level="INFO">Typing text '26' into text field 'id:captcha'.</msg>
+<status status="PASS" starttime="20230821 16:43:53.872" endtime="20230821 16:43:54.039"/>
+</kw>
+<status status="PASS" starttime="20230821 16:43:47.100" endtime="20230821 16:43:54.039"/>
+</kw>
+<kw name="Click on Login Button" library="LoginWithUserNamePanel">
+<kw name="Click Button" library="SeleniumLibrary">
+<arg>${loginButtonId}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<msg timestamp="20230821 16:43:54.040" level="INFO">Clicking button 'xpath:(//button[normalize-space()="Login"])'.</msg>
+<status status="PASS" starttime="20230821 16:43:54.039" endtime="20230821 16:43:54.156"/>
+</kw>
+<status status="PASS" starttime="20230821 16:43:54.039" endtime="20230821 16:43:54.156"/>
+</kw>
+<status status="PASS" starttime="20230821 16:43:47.100" endtime="20230821 16:43:54.156"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>10s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20230821 16:44:04.157" level="INFO">Slept 10 seconds</msg>
+<status status="PASS" starttime="20230821 16:43:54.156" endtime="20230821 16:44:04.157"/>
+</kw>
+<status status="PASS" starttime="20230821 16:43:46.738" endtime="20230821 16:44:04.157"/>
+</kw>
+<kw name="Verify User login" library="eHRMS-RoleMapping">
+<kw name="Verify Page loaded" library="UserDashbordPanel">
+<kw name="Page Should Contain Element" library="SeleniumLibrary">
+<arg>${Dashboard_Name}</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<msg timestamp="20230821 16:44:04.193" level="INFO">Current page contains element 'css:.breadcrumb-elements'.</msg>
+<status status="PASS" starttime="20230821 16:44:04.158" endtime="20230821 16:44:04.193"/>
+</kw>
+<kw name="Element Text Should Be" library="SeleniumLibrary">
+<arg>${Dashboard_Name}</arg>
+<arg>Admin Dashboard</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<msg timestamp="20230821 16:44:04.194" level="INFO">Verifying element 'css:.breadcrumb-elements' contains exact text 'Admin Dashboard'.</msg>
+<status status="PASS" starttime="20230821 16:44:04.193" endtime="20230821 16:44:04.209"/>
+</kw>
+<status status="PASS" starttime="20230821 16:44:04.158" endtime="20230821 16:44:04.209"/>
+</kw>
+<status status="PASS" starttime="20230821 16:44:04.157" endtime="20230821 16:44:04.209"/>
+</kw>
+<status status="PASS" starttime="20230821 16:43:41.057" endtime="20230821 16:44:04.209"/>
+</kw>
+<kw name="When eHRMS-RoleMapping.Select Master &gt; Departmental Hierarchy Role Mapping into Top Nav" library="eHRMS-RoleMapping">
+<kw name="Click on Masters" library="TopNav">
+<kw name="Click Element" library="SeleniumLibrary">
+<arg>${masterLink}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20230821 16:44:04.210" level="INFO">Clicking element 'xpath:(//a[@data-toggle='dropdown']/span[normalize-space()="Master"])'.</msg>
+<status status="PASS" starttime="20230821 16:44:04.210" endtime="20230821 16:44:04.255"/>
+</kw>
+<status status="PASS" starttime="20230821 16:44:04.210" endtime="20230821 16:44:04.257"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20230821 16:44:09.258" level="INFO">Slept 5 seconds</msg>
+<status status="PASS" starttime="20230821 16:44:04.257" endtime="20230821 16:44:09.258"/>
+</kw>
+<kw name="Click on Departmental Hierarchy Role Mapping in Masters" library="TopNav">
+<kw name="Click Element" library="SeleniumLibrary">
+<arg>${departmentalHierarchy&amp;RoleMapping}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20230821 16:44:09.259" level="INFO">Clicking element 'xpath:(//span[normalize-space()="Departmental Hierarchy Role Mapping"])'.</msg>
+<status status="PASS" starttime="20230821 16:44:09.259" endtime="20230821 16:44:09.710"/>
+</kw>
+<status status="PASS" starttime="20230821 16:44:09.258" endtime="20230821 16:44:09.711"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20230821 16:44:14.712" level="INFO">Slept 5 seconds</msg>
+<status status="PASS" starttime="20230821 16:44:09.711" endtime="20230821 16:44:14.712"/>
+</kw>
+<status status="PASS" starttime="20230821 16:44:04.209" endtime="20230821 16:44:14.712"/>
+</kw>
+<kw name="Then eHRMS-RoleMapping.Dictionary Input: Provide Role Mapping to HOD &amp; Below Levels Offices in Department" library="eHRMS-RoleMapping">
+<arg>${DepartmentHierarchy.Department_Id}</arg>
+<arg>${DepartmentHierarchy.SubDepartment_Id}</arg>
+<kw name="Select Department from dropdown by Modifying String" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<arg>${Department}</arg>
+<kw name="Modify String" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<var>${Department}</var>
+<arg>${Department}</arg>
+<kw name="Log" library="BuiltIn">
+<arg>${String}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20230821 16:44:14.717" level="INFO"> "number:24"</msg>
+<status status="PASS" starttime="20230821 16:44:14.717" endtime="20230821 16:44:14.717"/>
+</kw>
+<kw name="Split String" library="String">
+<var>@{splitString}</var>
+<arg>${string}</arg>
+<arg>"</arg>
+<doc>Splits the ``string`` using ``separator`` as a delimiter string.</doc>
+<msg timestamp="20230821 16:44:14.717" level="INFO">@{splitString} = [   | number:24 |  ]</msg>
+<status status="PASS" starttime="20230821 16:44:14.717" endtime="20230821 16:44:14.717"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>${splitString}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20230821 16:44:14.717" level="INFO">[' ', 'number:24', '']</msg>
+<status status="PASS" starttime="20230821 16:44:14.717" endtime="20230821 16:44:14.717"/>
+</kw>
+<kw name="Get String Value From List" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<var>${modifiedString}</var>
+<arg>${splitString}</arg>
+<kw name="Get From List" library="Collections">
+<var>${modifiedString}</var>
+<arg>${splitedString}</arg>
+<arg>1</arg>
+<doc>Returns the value specified with an ``index`` from ``list``.</doc>
+<msg timestamp="20230821 16:44:14.717" level="INFO">${modifiedString} = number:24</msg>
+<status status="PASS" starttime="20230821 16:44:14.717" endtime="20230821 16:44:14.717"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>${modifiedString}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20230821 16:44:14.717" level="INFO">number:24</msg>
+<status status="PASS" starttime="20230821 16:44:14.717" endtime="20230821 16:44:14.717"/>
+</kw>
+<return>
+<value>${modifiedString}</value>
+<status status="PASS" starttime="20230821 16:44:14.717" endtime="20230821 16:44:14.717"/>
+</return>
+<msg timestamp="20230821 16:44:14.717" level="INFO">${modifiedString} = number:24</msg>
+<status status="PASS" starttime="20230821 16:44:14.717" endtime="20230821 16:44:14.725"/>
+</kw>
+<return>
+<value>${modifiedString}</value>
+<status status="PASS" starttime="20230821 16:44:14.725" endtime="20230821 16:44:14.725"/>
+</return>
+<msg timestamp="20230821 16:44:14.725" level="INFO">${Department} = number:24</msg>
+<status status="PASS" starttime="20230821 16:44:14.717" endtime="20230821 16:44:14.725"/>
+</kw>
+<kw name="Select From List By Value" library="SeleniumLibrary">
+<arg>${departmentDropdownId}</arg>
+<arg>${Department}</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<msg timestamp="20230821 16:44:14.725" level="INFO">Selecting options from selection list 'Department_Id' by value number:24.</msg>
+<status status="PASS" starttime="20230821 16:44:14.725" endtime="20230821 16:44:14.873"/>
+</kw>
+<status status="PASS" starttime="20230821 16:44:14.717" endtime="20230821 16:44:14.873"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20230821 16:44:19.873" level="INFO">Slept 5 seconds</msg>
+<status status="PASS" starttime="20230821 16:44:14.873" endtime="20230821 16:44:19.873"/>
+</kw>
+<kw name="Select Hod/Organization from dropdown by Modifying String" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<arg>${SubDepartment}</arg>
+<kw name="Modify String" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<var>${SubDepartment}</var>
+<arg>${SubDepartment}</arg>
+<kw name="Log" library="BuiltIn">
+<arg>${String}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20230821 16:44:19.873" level="INFO"> "number:617"</msg>
+<status status="PASS" starttime="20230821 16:44:19.873" endtime="20230821 16:44:19.873"/>
+</kw>
+<kw name="Split String" library="String">
+<var>@{splitString}</var>
+<arg>${string}</arg>
+<arg>"</arg>
+<doc>Splits the ``string`` using ``separator`` as a delimiter string.</doc>
+<msg timestamp="20230821 16:44:19.873" level="INFO">@{splitString} = [   | number:617 |  ]</msg>
+<status status="PASS" starttime="20230821 16:44:19.873" endtime="20230821 16:44:19.873"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>${splitString}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20230821 16:44:19.873" level="INFO">[' ', 'number:617', '']</msg>
+<status status="PASS" starttime="20230821 16:44:19.873" endtime="20230821 16:44:19.873"/>
+</kw>
+<kw name="Get String Value From List" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<var>${modifiedString}</var>
+<arg>${splitString}</arg>
+<kw name="Get From List" library="Collections">
+<var>${modifiedString}</var>
+<arg>${splitedString}</arg>
+<arg>1</arg>
+<doc>Returns the value specified with an ``index`` from ``list``.</doc>
+<msg timestamp="20230821 16:44:19.881" level="INFO">${modifiedString} = number:617</msg>
+<status status="PASS" starttime="20230821 16:44:19.881" endtime="20230821 16:44:19.881"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>${modifiedString}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20230821 16:44:19.881" level="INFO">number:617</msg>
+<status status="PASS" starttime="20230821 16:44:19.881" endtime="20230821 16:44:19.881"/>
+</kw>
+<return>
+<value>${modifiedString}</value>
+<status status="PASS" starttime="20230821 16:44:19.881" endtime="20230821 16:44:19.881"/>
+</return>
+<msg timestamp="20230821 16:44:19.881" level="INFO">${modifiedString} = number:617</msg>
+<status status="PASS" starttime="20230821 16:44:19.881" endtime="20230821 16:44:19.881"/>
+</kw>
+<return>
+<value>${modifiedString}</value>
+<status status="PASS" starttime="20230821 16:44:19.881" endtime="20230821 16:44:19.881"/>
+</return>
+<msg timestamp="20230821 16:44:19.881" level="INFO">${SubDepartment} = number:617</msg>
+<status status="PASS" starttime="20230821 16:44:19.873" endtime="20230821 16:44:19.881"/>
+</kw>
+<kw name="Select From List By Value" library="SeleniumLibrary">
+<arg>${subdepartmentDropdownId}</arg>
+<arg>${SubDepartment}</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<msg timestamp="20230821 16:44:19.881" level="INFO">Selecting options from selection list 'SubDepartment_Id' by value number:617.</msg>
+<status status="PASS" starttime="20230821 16:44:19.881" endtime="20230821 16:44:20.018"/>
+</kw>
+<status status="PASS" starttime="20230821 16:44:19.873" endtime="20230821 16:44:20.018"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20230821 16:44:22.019" level="INFO">Slept 2 seconds</msg>
+<status status="PASS" starttime="20230821 16:44:20.018" endtime="20230821 16:44:22.019"/>
+</kw>
+<kw name="Get List Items" library="SeleniumLibrary">
+<var>${OfficeLevels}</var>
+<arg>${officeLeveldropdownId}</arg>
+<arg>values=True</arg>
+<doc>Returns all labels or values of selection list ``locator``.</doc>
+<msg timestamp="20230821 16:44:22.250" level="INFO">${OfficeLevels} = ['object:null', 'number:2', 'number:3', 'number:4', 'number:7']</msg>
+<status status="PASS" starttime="20230821 16:44:22.019" endtime="20230821 16:44:22.250"/>
+</kw>
+<for flavor="IN">
+<var>${OfficeLevel}</var>
+<value>@{OfficeLevels}</value>
+<iter>
+<var name="${OfficeLevel}">object:null</var>
+<if>
+<branch type="IF" condition="'${OfficeLevel}' != '${DefaultValue}'">
+<kw name="Select Office Level from dropdown" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<arg>${OfficeLevel}</arg>
+<status status="NOT RUN" starttime="20230821 16:44:22.250" endtime="20230821 16:44:22.250"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:22.250" endtime="20230821 16:44:22.250"/>
+</kw>
+<kw name="Run Keyword And Return Status" library="BuiltIn">
+<var>${Status}</var>
+<arg>Page Should Contain Element</arg>
+<arg>${regionOrDistrictDropdownId}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:22.250" endtime="20230821 16:44:22.250"/>
+</kw>
+<if>
+<branch type="IF" condition="'${Status}' == 'False'">
+<kw name="Get List Items" library="SeleniumLibrary">
+<var>${OfficeNames}</var>
+<arg>${officeNameDropdownId}</arg>
+<arg>values=True</arg>
+<doc>Returns all labels or values of selection list ``locator``.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:22.250" endtime="20230821 16:44:22.250"/>
+</kw>
+<kw name="Log List" library="Collections">
+<arg>${OfficeNames}</arg>
+<doc>Logs the length and contents of the ``list`` using given ``level``.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:22.250" endtime="20230821 16:44:22.250"/>
+</kw>
+<for flavor="IN">
+<var>${OfficeName}</var>
+<value>@{OfficeNames}</value>
+<iter>
+<var name="${OfficeName}"/>
+<if>
+<branch type="IF" condition="'${OfficeName}' != '${DefaultValue}'">
+<kw name="Select Office Name" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<arg>${OfficeName}</arg>
+<status status="NOT RUN" starttime="20230821 16:44:22.250" endtime="20230821 16:44:22.250"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:22.250" endtime="20230821 16:44:22.250"/>
+</kw>
+<kw name="Click Filter button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:22.250" endtime="20230821 16:44:22.250"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:22.250" endtime="20230821 16:44:22.250"/>
+</kw>
+<kw name="Verify Assigned Role" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:22.250" endtime="20230821 16:44:22.250"/>
+</kw>
+<if>
+<branch type="IF" condition="${Row_Count} == 1">
+<kw name="Click on Map Role button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:22.250" endtime="20230821 16:44:22.250"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:22.250" endtime="20230821 16:44:22.250"/>
+</kw>
+<kw name="Click on Role Button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:22.250" endtime="20230821 16:44:22.250"/>
+</kw>
+<kw name="Select Approver checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:22.250" endtime="20230821 16:44:22.259"/>
+</kw>
+<kw name="Select Employee checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:22.259" endtime="20230821 16:44:22.259"/>
+</kw>
+<kw name="Select Establishment Incharge Clerk checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:22.259" endtime="20230821 16:44:22.259"/>
+</kw>
+<kw name="Select Establishment Incharge Officer checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:22.260" endtime="20230821 16:44:22.260"/>
+</kw>
+<kw name="Select Office Admin checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:22.260" endtime="20230821 16:44:22.260"/>
+</kw>
+<kw name="Click on Save button and verify Message" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:22.260" endtime="20230821 16:44:22.260"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:22.260" endtime="20230821 16:44:22.260"/>
+</kw>
+<kw name="Click on Ok button on Success Message Window" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:22.260" endtime="20230821 16:44:22.260"/>
+</kw>
+<status status="NOT RUN" starttime="20230821 16:44:22.250" endtime="20230821 16:44:22.260"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="NOT RUN" starttime="20230821 16:44:22.260" endtime="20230821 16:44:22.260"/>
+</continue>
+<status status="NOT RUN" starttime="20230821 16:44:22.260" endtime="20230821 16:44:22.260"/>
+</branch>
+<status status="NOT RUN" starttime="20230821 16:44:22.250" endtime="20230821 16:44:22.260"/>
+</if>
+<status status="NOT RUN" starttime="20230821 16:44:22.250" endtime="20230821 16:44:22.260"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="NOT RUN" starttime="20230821 16:44:22.260" endtime="20230821 16:44:22.260"/>
+</continue>
+<status status="NOT RUN" starttime="20230821 16:44:22.260" endtime="20230821 16:44:22.260"/>
+</branch>
+<status status="NOT RUN" starttime="20230821 16:44:22.250" endtime="20230821 16:44:22.260"/>
+</if>
+<status status="NOT RUN" starttime="20230821 16:44:22.250" endtime="20230821 16:44:22.260"/>
+</iter>
+<status status="NOT RUN" starttime="20230821 16:44:22.250" endtime="20230821 16:44:22.260"/>
+</for>
+<status status="NOT RUN" starttime="20230821 16:44:22.250" endtime="20230821 16:44:22.260"/>
+</branch>
+<branch type="ELSE">
+<kw name="Get List Items" library="SeleniumLibrary">
+<var>${RegionOrDistrictValues}</var>
+<arg>${regionOrDistrictDropdownId}</arg>
+<arg>values=True</arg>
+<doc>Returns all labels or values of selection list ``locator``.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:22.260" endtime="20230821 16:44:22.260"/>
+</kw>
+<for flavor="IN">
+<var>${RegionOrDistrict}</var>
+<value>@{RegionOrDistrictValues}</value>
+<iter>
+<var name="${RegionOrDistrict}"/>
+<if>
+<branch type="IF" condition="'${RegionOrDistrict}' != '${DefaultValue}'">
+<kw name="Select Value as per Office level dropdown" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<arg>${RegionOrDistrict}</arg>
+<status status="NOT RUN" starttime="20230821 16:44:22.260" endtime="20230821 16:44:22.260"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:22.260" endtime="20230821 16:44:22.260"/>
+</kw>
+<kw name="Get List Items" library="SeleniumLibrary">
+<var>${OfficeNames}</var>
+<arg>${officeNameDropdownId}</arg>
+<arg>values=True</arg>
+<doc>Returns all labels or values of selection list ``locator``.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:22.260" endtime="20230821 16:44:22.260"/>
+</kw>
+<kw name="Log List" library="Collections">
+<arg>${OfficeNames}</arg>
+<doc>Logs the length and contents of the ``list`` using given ``level``.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:22.260" endtime="20230821 16:44:22.260"/>
+</kw>
+<for flavor="IN">
+<var>${OfficeName}</var>
+<value>@{OfficeNames}</value>
+<iter>
+<var name="${OfficeName}"/>
+<if>
+<branch type="IF" condition="'${OfficeName}' != '${DefaultValue}'">
+<kw name="Select Office Name" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<arg>${OfficeName}</arg>
+<status status="NOT RUN" starttime="20230821 16:44:22.260" endtime="20230821 16:44:22.260"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:22.260" endtime="20230821 16:44:22.260"/>
+</kw>
+<kw name="Click Filter button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:22.260" endtime="20230821 16:44:22.260"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:22.260" endtime="20230821 16:44:22.260"/>
+</kw>
+<kw name="Verify Assigned Role" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:22.260" endtime="20230821 16:44:22.267"/>
+</kw>
+<if>
+<branch type="IF" condition="${Row_Count} == 1">
+<kw name="Click on Map Role button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:22.267" endtime="20230821 16:44:22.267"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:22.267" endtime="20230821 16:44:22.267"/>
+</kw>
+<kw name="Click on Role Button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:22.267" endtime="20230821 16:44:22.267"/>
+</kw>
+<kw name="Select Approver checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:22.267" endtime="20230821 16:44:22.267"/>
+</kw>
+<kw name="Select Employee checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:22.267" endtime="20230821 16:44:22.267"/>
+</kw>
+<kw name="Select Establishment Incharge Clerk checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:22.267" endtime="20230821 16:44:22.267"/>
+</kw>
+<kw name="Select Establishment Incharge Officer checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:22.267" endtime="20230821 16:44:22.267"/>
+</kw>
+<kw name="Select Office Admin checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:22.267" endtime="20230821 16:44:22.267"/>
+</kw>
+<kw name="Click on Save button and verify Message" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:22.267" endtime="20230821 16:44:22.267"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:22.267" endtime="20230821 16:44:22.267"/>
+</kw>
+<kw name="Click on Ok button on Success Message Window" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:22.267" endtime="20230821 16:44:22.267"/>
+</kw>
+<status status="NOT RUN" starttime="20230821 16:44:22.267" endtime="20230821 16:44:22.267"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="NOT RUN" starttime="20230821 16:44:22.267" endtime="20230821 16:44:22.267"/>
+</continue>
+<status status="NOT RUN" starttime="20230821 16:44:22.267" endtime="20230821 16:44:22.267"/>
+</branch>
+<status status="NOT RUN" starttime="20230821 16:44:22.267" endtime="20230821 16:44:22.267"/>
+</if>
+<status status="NOT RUN" starttime="20230821 16:44:22.260" endtime="20230821 16:44:22.267"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="NOT RUN" starttime="20230821 16:44:22.267" endtime="20230821 16:44:22.267"/>
+</continue>
+<status status="NOT RUN" starttime="20230821 16:44:22.267" endtime="20230821 16:44:22.267"/>
+</branch>
+<status status="NOT RUN" starttime="20230821 16:44:22.260" endtime="20230821 16:44:22.267"/>
+</if>
+<status status="NOT RUN" starttime="20230821 16:44:22.260" endtime="20230821 16:44:22.267"/>
+</iter>
+<status status="NOT RUN" starttime="20230821 16:44:22.260" endtime="20230821 16:44:22.267"/>
+</for>
+<status status="NOT RUN" starttime="20230821 16:44:22.260" endtime="20230821 16:44:22.267"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="NOT RUN" starttime="20230821 16:44:22.267" endtime="20230821 16:44:22.267"/>
+</continue>
+<status status="NOT RUN" starttime="20230821 16:44:22.267" endtime="20230821 16:44:22.267"/>
+</branch>
+<status status="NOT RUN" starttime="20230821 16:44:22.260" endtime="20230821 16:44:22.267"/>
+</if>
+<status status="NOT RUN" starttime="20230821 16:44:22.260" endtime="20230821 16:44:22.267"/>
+</iter>
+<status status="NOT RUN" starttime="20230821 16:44:22.260" endtime="20230821 16:44:22.267"/>
+</for>
+<status status="NOT RUN" starttime="20230821 16:44:22.260" endtime="20230821 16:44:22.267"/>
+</branch>
+<status status="NOT RUN" starttime="20230821 16:44:22.250" endtime="20230821 16:44:22.267"/>
+</if>
+<status status="NOT RUN" starttime="20230821 16:44:22.250" endtime="20230821 16:44:22.267"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="PASS" starttime="20230821 16:44:22.267" endtime="20230821 16:44:22.267"/>
+</continue>
+<status status="PASS" starttime="20230821 16:44:22.267" endtime="20230821 16:44:22.267"/>
+</branch>
+<status status="PASS" starttime="20230821 16:44:22.250" endtime="20230821 16:44:22.267"/>
+</if>
+<status status="PASS" starttime="20230821 16:44:22.250" endtime="20230821 16:44:22.267"/>
+</iter>
+<iter>
+<var name="${OfficeLevel}">number:2</var>
+<if>
+<branch type="IF" condition="'${OfficeLevel}' != '${DefaultValue}'">
+<kw name="Select Office Level from dropdown" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<arg>${OfficeLevel}</arg>
+<kw name="Select From List By Value" library="SeleniumLibrary">
+<arg>${officeLeveldropdownId}</arg>
+<arg>${OfficeLevel}</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<msg timestamp="20230821 16:44:22.275" level="INFO">Selecting options from selection list 'OfficeLevelId' by value number:2.</msg>
+<status status="PASS" starttime="20230821 16:44:22.267" endtime="20230821 16:44:22.396"/>
+</kw>
+<status status="PASS" starttime="20230821 16:44:22.267" endtime="20230821 16:44:22.396"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20230821 16:44:24.397" level="INFO">Slept 2 seconds</msg>
+<status status="PASS" starttime="20230821 16:44:22.396" endtime="20230821 16:44:24.397"/>
+</kw>
+<kw name="Run Keyword And Return Status" library="BuiltIn">
+<var>${Status}</var>
+<arg>Page Should Contain Element</arg>
+<arg>${regionOrDistrictDropdownId}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<kw name="Page Should Contain Element" library="SeleniumLibrary">
+<arg>${regionOrDistrictDropdownId}</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<msg timestamp="20230821 16:44:24.652" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-1.png"&gt;&lt;img src="selenium-screenshot-1.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg timestamp="20230821 16:44:24.652" level="FAIL">Page should have contained element 'ddlDynamic' but did not.</msg>
+<status status="FAIL" starttime="20230821 16:44:24.398" endtime="20230821 16:44:24.695"/>
+</kw>
+<msg timestamp="20230821 16:44:24.695" level="INFO">${Status} = False</msg>
+<status status="PASS" starttime="20230821 16:44:24.397" endtime="20230821 16:44:24.695"/>
+</kw>
+<if>
+<branch type="IF" condition="'${Status}' == 'False'">
+<kw name="Get List Items" library="SeleniumLibrary">
+<var>${OfficeNames}</var>
+<arg>${officeNameDropdownId}</arg>
+<arg>values=True</arg>
+<doc>Returns all labels or values of selection list ``locator``.</doc>
+<msg timestamp="20230821 16:44:24.793" level="INFO">${OfficeNames} = ['object:null', 'number:5076']</msg>
+<status status="PASS" starttime="20230821 16:44:24.703" endtime="20230821 16:44:24.793"/>
+</kw>
+<kw name="Log List" library="Collections">
+<arg>${OfficeNames}</arg>
+<doc>Logs the length and contents of the ``list`` using given ``level``.</doc>
+<msg timestamp="20230821 16:44:24.793" level="INFO">List length is 2 and it contains following items:
+0: object:null
+1: number:5076</msg>
+<status status="PASS" starttime="20230821 16:44:24.793" endtime="20230821 16:44:24.793"/>
+</kw>
+<for flavor="IN">
+<var>${OfficeName}</var>
+<value>@{OfficeNames}</value>
+<iter>
+<var name="${OfficeName}">object:null</var>
+<if>
+<branch type="IF" condition="'${OfficeName}' != '${DefaultValue}'">
+<kw name="Select Office Name" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<arg>${OfficeName}</arg>
+<status status="NOT RUN" starttime="20230821 16:44:24.793" endtime="20230821 16:44:24.793"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:24.793" endtime="20230821 16:44:24.793"/>
+</kw>
+<kw name="Click Filter button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:24.793" endtime="20230821 16:44:24.793"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:24.793" endtime="20230821 16:44:24.793"/>
+</kw>
+<kw name="Verify Assigned Role" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:24.793" endtime="20230821 16:44:24.793"/>
+</kw>
+<if>
+<branch type="IF" condition="${Row_Count} == 1">
+<kw name="Click on Map Role button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:24.793" endtime="20230821 16:44:24.793"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:24.801" endtime="20230821 16:44:24.801"/>
+</kw>
+<kw name="Click on Role Button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:24.801" endtime="20230821 16:44:24.801"/>
+</kw>
+<kw name="Select Approver checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:24.801" endtime="20230821 16:44:24.802"/>
+</kw>
+<kw name="Select Employee checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:24.802" endtime="20230821 16:44:24.802"/>
+</kw>
+<kw name="Select Establishment Incharge Clerk checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:24.802" endtime="20230821 16:44:24.802"/>
+</kw>
+<kw name="Select Establishment Incharge Officer checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:24.802" endtime="20230821 16:44:24.802"/>
+</kw>
+<kw name="Select Office Admin checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:24.802" endtime="20230821 16:44:24.802"/>
+</kw>
+<kw name="Click on Save button and verify Message" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:24.802" endtime="20230821 16:44:24.802"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:24.802" endtime="20230821 16:44:24.802"/>
+</kw>
+<kw name="Click on Ok button on Success Message Window" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:24.802" endtime="20230821 16:44:24.802"/>
+</kw>
+<status status="NOT RUN" starttime="20230821 16:44:24.793" endtime="20230821 16:44:24.802"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="NOT RUN" starttime="20230821 16:44:24.802" endtime="20230821 16:44:24.802"/>
+</continue>
+<status status="NOT RUN" starttime="20230821 16:44:24.802" endtime="20230821 16:44:24.802"/>
+</branch>
+<status status="NOT RUN" starttime="20230821 16:44:24.793" endtime="20230821 16:44:24.802"/>
+</if>
+<status status="NOT RUN" starttime="20230821 16:44:24.793" endtime="20230821 16:44:24.802"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="PASS" starttime="20230821 16:44:24.802" endtime="20230821 16:44:24.802"/>
+</continue>
+<status status="PASS" starttime="20230821 16:44:24.802" endtime="20230821 16:44:24.802"/>
+</branch>
+<status status="PASS" starttime="20230821 16:44:24.793" endtime="20230821 16:44:24.802"/>
+</if>
+<status status="PASS" starttime="20230821 16:44:24.793" endtime="20230821 16:44:24.802"/>
+</iter>
+<iter>
+<var name="${OfficeName}">number:5076</var>
+<if>
+<branch type="IF" condition="'${OfficeName}' != '${DefaultValue}'">
+<kw name="Select Office Name" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<arg>${OfficeName}</arg>
+<kw name="Select From List By Value" library="SeleniumLibrary">
+<arg>${officeNameDropdownId}</arg>
+<arg>${OfficeName}</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<msg timestamp="20230821 16:44:24.809" level="INFO">Selecting options from selection list 'Office_Id' by value number:5076.</msg>
+<status status="PASS" starttime="20230821 16:44:24.802" endtime="20230821 16:44:24.946"/>
+</kw>
+<status status="PASS" starttime="20230821 16:44:24.802" endtime="20230821 16:44:24.946"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20230821 16:44:26.947" level="INFO">Slept 2 seconds</msg>
+<status status="PASS" starttime="20230821 16:44:24.946" endtime="20230821 16:44:26.947"/>
+</kw>
+<kw name="Click Filter button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<kw name="Click Element" library="SeleniumLibrary">
+<arg>${filterButton}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20230821 16:44:26.947" level="INFO">Clicking element 'xpath:(//input[@value="Filter"])'.</msg>
+<status status="PASS" starttime="20230821 16:44:26.947" endtime="20230821 16:44:27.070"/>
+</kw>
+<status status="PASS" starttime="20230821 16:44:26.947" endtime="20230821 16:44:27.072"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20230821 16:44:29.074" level="INFO">Slept 2 seconds</msg>
+<status status="PASS" starttime="20230821 16:44:27.072" endtime="20230821 16:44:29.074"/>
+</kw>
+<kw name="Verify Assigned Role" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<kw name="Get Element Count" library="SeleniumLibrary">
+<var>${Row_Count}</var>
+<arg>${assignedRoles}</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<msg timestamp="20230821 16:44:29.098" level="INFO">${Row_Count} = 6</msg>
+<status status="PASS" starttime="20230821 16:44:29.074" endtime="20230821 16:44:29.098"/>
+</kw>
+<kw name="Set Global Variable" library="BuiltIn">
+<arg>${Row_Count}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<msg timestamp="20230821 16:44:29.098" level="INFO">${Row_Count} = 6</msg>
+<status status="PASS" starttime="20230821 16:44:29.098" endtime="20230821 16:44:29.098"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>${Row_Count}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20230821 16:44:29.098" level="INFO">6</msg>
+<status status="PASS" starttime="20230821 16:44:29.098" endtime="20230821 16:44:29.098"/>
+</kw>
+<status status="PASS" starttime="20230821 16:44:29.074" endtime="20230821 16:44:29.098"/>
+</kw>
+<if>
+<branch type="IF" condition="${Row_Count} == 1">
+<kw name="Click on Map Role button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:29.098" endtime="20230821 16:44:29.098"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:29.098" endtime="20230821 16:44:29.098"/>
+</kw>
+<kw name="Click on Role Button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:29.098" endtime="20230821 16:44:29.098"/>
+</kw>
+<kw name="Select Approver checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:29.098" endtime="20230821 16:44:29.098"/>
+</kw>
+<kw name="Select Employee checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:29.098" endtime="20230821 16:44:29.098"/>
+</kw>
+<kw name="Select Establishment Incharge Clerk checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:29.098" endtime="20230821 16:44:29.106"/>
+</kw>
+<kw name="Select Establishment Incharge Officer checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:29.106" endtime="20230821 16:44:29.106"/>
+</kw>
+<kw name="Select Office Admin checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:29.106" endtime="20230821 16:44:29.106"/>
+</kw>
+<kw name="Click on Save button and verify Message" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:29.106" endtime="20230821 16:44:29.106"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:29.106" endtime="20230821 16:44:29.106"/>
+</kw>
+<kw name="Click on Ok button on Success Message Window" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:29.106" endtime="20230821 16:44:29.106"/>
+</kw>
+<status status="NOT RUN" starttime="20230821 16:44:29.098" endtime="20230821 16:44:29.106"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="PASS" starttime="20230821 16:44:29.106" endtime="20230821 16:44:29.106"/>
+</continue>
+<status status="PASS" starttime="20230821 16:44:29.106" endtime="20230821 16:44:29.106"/>
+</branch>
+<status status="PASS" starttime="20230821 16:44:29.098" endtime="20230821 16:44:29.106"/>
+</if>
+<status status="PASS" starttime="20230821 16:44:24.802" endtime="20230821 16:44:29.106"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="NOT RUN" starttime="20230821 16:44:29.106" endtime="20230821 16:44:29.106"/>
+</continue>
+<status status="NOT RUN" starttime="20230821 16:44:29.106" endtime="20230821 16:44:29.106"/>
+</branch>
+<status status="PASS" starttime="20230821 16:44:24.802" endtime="20230821 16:44:29.106"/>
+</if>
+<status status="PASS" starttime="20230821 16:44:24.802" endtime="20230821 16:44:29.106"/>
+</iter>
+<status status="PASS" starttime="20230821 16:44:24.793" endtime="20230821 16:44:29.106"/>
+</for>
+<status status="PASS" starttime="20230821 16:44:24.695" endtime="20230821 16:44:29.106"/>
+</branch>
+<branch type="ELSE">
+<kw name="Get List Items" library="SeleniumLibrary">
+<var>${RegionOrDistrictValues}</var>
+<arg>${regionOrDistrictDropdownId}</arg>
+<arg>values=True</arg>
+<doc>Returns all labels or values of selection list ``locator``.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:29.106" endtime="20230821 16:44:29.106"/>
+</kw>
+<for flavor="IN">
+<var>${RegionOrDistrict}</var>
+<value>@{RegionOrDistrictValues}</value>
+<iter>
+<var name="${RegionOrDistrict}"/>
+<if>
+<branch type="IF" condition="'${RegionOrDistrict}' != '${DefaultValue}'">
+<kw name="Select Value as per Office level dropdown" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<arg>${RegionOrDistrict}</arg>
+<status status="NOT RUN" starttime="20230821 16:44:29.106" endtime="20230821 16:44:29.106"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:29.106" endtime="20230821 16:44:29.106"/>
+</kw>
+<kw name="Get List Items" library="SeleniumLibrary">
+<var>${OfficeNames}</var>
+<arg>${officeNameDropdownId}</arg>
+<arg>values=True</arg>
+<doc>Returns all labels or values of selection list ``locator``.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:29.106" endtime="20230821 16:44:29.106"/>
+</kw>
+<kw name="Log List" library="Collections">
+<arg>${OfficeNames}</arg>
+<doc>Logs the length and contents of the ``list`` using given ``level``.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:29.106" endtime="20230821 16:44:29.106"/>
+</kw>
+<for flavor="IN">
+<var>${OfficeName}</var>
+<value>@{OfficeNames}</value>
+<iter>
+<var name="${OfficeName}"/>
+<if>
+<branch type="IF" condition="'${OfficeName}' != '${DefaultValue}'">
+<kw name="Select Office Name" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<arg>${OfficeName}</arg>
+<status status="NOT RUN" starttime="20230821 16:44:29.106" endtime="20230821 16:44:29.106"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:29.106" endtime="20230821 16:44:29.106"/>
+</kw>
+<kw name="Click Filter button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:29.106" endtime="20230821 16:44:29.106"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:29.106" endtime="20230821 16:44:29.106"/>
+</kw>
+<kw name="Verify Assigned Role" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:29.106" endtime="20230821 16:44:29.106"/>
+</kw>
+<if>
+<branch type="IF" condition="${Row_Count} == 1">
+<kw name="Click on Map Role button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:29.106" endtime="20230821 16:44:29.106"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:29.114" endtime="20230821 16:44:29.114"/>
+</kw>
+<kw name="Click on Role Button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:29.114" endtime="20230821 16:44:29.114"/>
+</kw>
+<kw name="Select Approver checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:29.114" endtime="20230821 16:44:29.114"/>
+</kw>
+<kw name="Select Employee checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:29.114" endtime="20230821 16:44:29.114"/>
+</kw>
+<kw name="Select Establishment Incharge Clerk checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:29.114" endtime="20230821 16:44:29.114"/>
+</kw>
+<kw name="Select Establishment Incharge Officer checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:29.114" endtime="20230821 16:44:29.114"/>
+</kw>
+<kw name="Select Office Admin checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:29.114" endtime="20230821 16:44:29.114"/>
+</kw>
+<kw name="Click on Save button and verify Message" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:29.114" endtime="20230821 16:44:29.114"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:29.114" endtime="20230821 16:44:29.114"/>
+</kw>
+<kw name="Click on Ok button on Success Message Window" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:29.114" endtime="20230821 16:44:29.114"/>
+</kw>
+<status status="NOT RUN" starttime="20230821 16:44:29.106" endtime="20230821 16:44:29.114"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="NOT RUN" starttime="20230821 16:44:29.114" endtime="20230821 16:44:29.114"/>
+</continue>
+<status status="NOT RUN" starttime="20230821 16:44:29.114" endtime="20230821 16:44:29.114"/>
+</branch>
+<status status="NOT RUN" starttime="20230821 16:44:29.106" endtime="20230821 16:44:29.114"/>
+</if>
+<status status="NOT RUN" starttime="20230821 16:44:29.106" endtime="20230821 16:44:29.114"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="NOT RUN" starttime="20230821 16:44:29.114" endtime="20230821 16:44:29.114"/>
+</continue>
+<status status="NOT RUN" starttime="20230821 16:44:29.114" endtime="20230821 16:44:29.114"/>
+</branch>
+<status status="NOT RUN" starttime="20230821 16:44:29.106" endtime="20230821 16:44:29.114"/>
+</if>
+<status status="NOT RUN" starttime="20230821 16:44:29.106" endtime="20230821 16:44:29.114"/>
+</iter>
+<status status="NOT RUN" starttime="20230821 16:44:29.106" endtime="20230821 16:44:29.114"/>
+</for>
+<status status="NOT RUN" starttime="20230821 16:44:29.106" endtime="20230821 16:44:29.114"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="NOT RUN" starttime="20230821 16:44:29.114" endtime="20230821 16:44:29.114"/>
+</continue>
+<status status="NOT RUN" starttime="20230821 16:44:29.114" endtime="20230821 16:44:29.114"/>
+</branch>
+<status status="NOT RUN" starttime="20230821 16:44:29.106" endtime="20230821 16:44:29.114"/>
+</if>
+<status status="NOT RUN" starttime="20230821 16:44:29.106" endtime="20230821 16:44:29.114"/>
+</iter>
+<status status="NOT RUN" starttime="20230821 16:44:29.106" endtime="20230821 16:44:29.114"/>
+</for>
+<status status="NOT RUN" starttime="20230821 16:44:29.106" endtime="20230821 16:44:29.114"/>
+</branch>
+<status status="PASS" starttime="20230821 16:44:24.695" endtime="20230821 16:44:29.114"/>
+</if>
+<status status="PASS" starttime="20230821 16:44:22.267" endtime="20230821 16:44:29.114"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="NOT RUN" starttime="20230821 16:44:29.114" endtime="20230821 16:44:29.114"/>
+</continue>
+<status status="NOT RUN" starttime="20230821 16:44:29.114" endtime="20230821 16:44:29.114"/>
+</branch>
+<status status="PASS" starttime="20230821 16:44:22.267" endtime="20230821 16:44:29.114"/>
+</if>
+<status status="PASS" starttime="20230821 16:44:22.267" endtime="20230821 16:44:29.114"/>
+</iter>
+<iter>
+<var name="${OfficeLevel}">number:3</var>
+<if>
+<branch type="IF" condition="'${OfficeLevel}' != '${DefaultValue}'">
+<kw name="Select Office Level from dropdown" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<arg>${OfficeLevel}</arg>
+<kw name="Select From List By Value" library="SeleniumLibrary">
+<arg>${officeLeveldropdownId}</arg>
+<arg>${OfficeLevel}</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<msg timestamp="20230821 16:44:29.122" level="INFO">Selecting options from selection list 'OfficeLevelId' by value number:3.</msg>
+<status status="PASS" starttime="20230821 16:44:29.114" endtime="20230821 16:44:29.251"/>
+</kw>
+<status status="PASS" starttime="20230821 16:44:29.114" endtime="20230821 16:44:29.251"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20230821 16:44:31.251" level="INFO">Slept 2 seconds</msg>
+<status status="PASS" starttime="20230821 16:44:29.251" endtime="20230821 16:44:31.251"/>
+</kw>
+<kw name="Run Keyword And Return Status" library="BuiltIn">
+<var>${Status}</var>
+<arg>Page Should Contain Element</arg>
+<arg>${regionOrDistrictDropdownId}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<kw name="Page Should Contain Element" library="SeleniumLibrary">
+<arg>${regionOrDistrictDropdownId}</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<msg timestamp="20230821 16:44:31.275" level="INFO">Current page contains element 'ddlDynamic'.</msg>
+<status status="PASS" starttime="20230821 16:44:31.251" endtime="20230821 16:44:31.275"/>
+</kw>
+<msg timestamp="20230821 16:44:31.275" level="INFO">${Status} = True</msg>
+<status status="PASS" starttime="20230821 16:44:31.251" endtime="20230821 16:44:31.275"/>
+</kw>
+<if>
+<branch type="IF" condition="'${Status}' == 'False'">
+<kw name="Get List Items" library="SeleniumLibrary">
+<var>${OfficeNames}</var>
+<arg>${officeNameDropdownId}</arg>
+<arg>values=True</arg>
+<doc>Returns all labels or values of selection list ``locator``.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:31.275" endtime="20230821 16:44:31.275"/>
+</kw>
+<kw name="Log List" library="Collections">
+<arg>${OfficeNames}</arg>
+<doc>Logs the length and contents of the ``list`` using given ``level``.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:31.275" endtime="20230821 16:44:31.278"/>
+</kw>
+<for flavor="IN">
+<var>${OfficeName}</var>
+<value>@{OfficeNames}</value>
+<iter>
+<var name="${OfficeName}"/>
+<if>
+<branch type="IF" condition="'${OfficeName}' != '${DefaultValue}'">
+<kw name="Select Office Name" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<arg>${OfficeName}</arg>
+<status status="NOT RUN" starttime="20230821 16:44:31.278" endtime="20230821 16:44:31.278"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:31.278" endtime="20230821 16:44:31.278"/>
+</kw>
+<kw name="Click Filter button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:31.278" endtime="20230821 16:44:31.278"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:31.278" endtime="20230821 16:44:31.278"/>
+</kw>
+<kw name="Verify Assigned Role" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:31.278" endtime="20230821 16:44:31.278"/>
+</kw>
+<if>
+<branch type="IF" condition="${Row_Count} == 1">
+<kw name="Click on Map Role button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:31.278" endtime="20230821 16:44:31.278"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:31.278" endtime="20230821 16:44:31.278"/>
+</kw>
+<kw name="Click on Role Button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:31.278" endtime="20230821 16:44:31.278"/>
+</kw>
+<kw name="Select Approver checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:31.278" endtime="20230821 16:44:31.278"/>
+</kw>
+<kw name="Select Employee checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:31.278" endtime="20230821 16:44:31.278"/>
+</kw>
+<kw name="Select Establishment Incharge Clerk checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:31.278" endtime="20230821 16:44:31.278"/>
+</kw>
+<kw name="Select Establishment Incharge Officer checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:31.278" endtime="20230821 16:44:31.278"/>
+</kw>
+<kw name="Select Office Admin checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:31.278" endtime="20230821 16:44:31.278"/>
+</kw>
+<kw name="Click on Save button and verify Message" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:31.283" endtime="20230821 16:44:31.283"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:31.283" endtime="20230821 16:44:31.283"/>
+</kw>
+<kw name="Click on Ok button on Success Message Window" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:31.283" endtime="20230821 16:44:31.283"/>
+</kw>
+<status status="NOT RUN" starttime="20230821 16:44:31.278" endtime="20230821 16:44:31.283"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="NOT RUN" starttime="20230821 16:44:31.283" endtime="20230821 16:44:31.283"/>
+</continue>
+<status status="NOT RUN" starttime="20230821 16:44:31.283" endtime="20230821 16:44:31.283"/>
+</branch>
+<status status="NOT RUN" starttime="20230821 16:44:31.278" endtime="20230821 16:44:31.283"/>
+</if>
+<status status="NOT RUN" starttime="20230821 16:44:31.278" endtime="20230821 16:44:31.283"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="NOT RUN" starttime="20230821 16:44:31.283" endtime="20230821 16:44:31.283"/>
+</continue>
+<status status="NOT RUN" starttime="20230821 16:44:31.283" endtime="20230821 16:44:31.283"/>
+</branch>
+<status status="NOT RUN" starttime="20230821 16:44:31.278" endtime="20230821 16:44:31.283"/>
+</if>
+<status status="NOT RUN" starttime="20230821 16:44:31.278" endtime="20230821 16:44:31.283"/>
+</iter>
+<status status="NOT RUN" starttime="20230821 16:44:31.278" endtime="20230821 16:44:31.283"/>
+</for>
+<status status="NOT RUN" starttime="20230821 16:44:31.275" endtime="20230821 16:44:31.283"/>
+</branch>
+<branch type="ELSE">
+<kw name="Get List Items" library="SeleniumLibrary">
+<var>${RegionOrDistrictValues}</var>
+<arg>${regionOrDistrictDropdownId}</arg>
+<arg>values=True</arg>
+<doc>Returns all labels or values of selection list ``locator``.</doc>
+<msg timestamp="20230821 16:44:31.558" level="INFO">${RegionOrDistrictValues} = ['? undefined:undefined ?', 'object:null', 'number:9', 'number:5', 'number:4', 'number:2', 'number:11', 'number:10', 'number:6', 'number:8', 'number:7', 'number:3']</msg>
+<status status="PASS" starttime="20230821 16:44:31.283" endtime="20230821 16:44:31.558"/>
+</kw>
+<for flavor="IN">
+<var>${RegionOrDistrict}</var>
+<value>@{RegionOrDistrictValues}</value>
+<iter>
+<var name="${RegionOrDistrict}">? undefined:undefined ?</var>
+<if>
+<branch type="IF" condition="'${RegionOrDistrict}' != '${DefaultValue}'">
+<kw name="Select Value as per Office level dropdown" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<arg>${RegionOrDistrict}</arg>
+<kw name="Select From List By Value" library="SeleniumLibrary">
+<arg>${regionOrDistrictDropdownId}</arg>
+<arg>${DistrictOrRegion}</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<msg timestamp="20230821 16:44:31.566" level="INFO">Selecting options from selection list 'ddlDynamic' by value ? undefined:undefined ?.</msg>
+<status status="PASS" starttime="20230821 16:44:31.566" endtime="20230821 16:44:31.626"/>
+</kw>
+<status status="PASS" starttime="20230821 16:44:31.558" endtime="20230821 16:44:31.626"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20230821 16:44:36.627" level="INFO">Slept 5 seconds</msg>
+<status status="PASS" starttime="20230821 16:44:31.626" endtime="20230821 16:44:36.627"/>
+</kw>
+<kw name="Get List Items" library="SeleniumLibrary">
+<var>${OfficeNames}</var>
+<arg>${officeNameDropdownId}</arg>
+<arg>values=True</arg>
+<doc>Returns all labels or values of selection list ``locator``.</doc>
+<msg timestamp="20230821 16:44:36.718" level="INFO">${OfficeNames} = ['object:null']</msg>
+<status status="PASS" starttime="20230821 16:44:36.627" endtime="20230821 16:44:36.718"/>
+</kw>
+<kw name="Log List" library="Collections">
+<arg>${OfficeNames}</arg>
+<doc>Logs the length and contents of the ``list`` using given ``level``.</doc>
+<msg timestamp="20230821 16:44:36.727" level="INFO">List has one item:
+object:null</msg>
+<status status="PASS" starttime="20230821 16:44:36.718" endtime="20230821 16:44:36.727"/>
+</kw>
+<for flavor="IN">
+<var>${OfficeName}</var>
+<value>@{OfficeNames}</value>
+<iter>
+<var name="${OfficeName}">object:null</var>
+<if>
+<branch type="IF" condition="'${OfficeName}' != '${DefaultValue}'">
+<kw name="Select Office Name" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<arg>${OfficeName}</arg>
+<status status="NOT RUN" starttime="20230821 16:44:36.727" endtime="20230821 16:44:36.727"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:36.727" endtime="20230821 16:44:36.727"/>
+</kw>
+<kw name="Click Filter button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:36.727" endtime="20230821 16:44:36.727"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:36.727" endtime="20230821 16:44:36.727"/>
+</kw>
+<kw name="Verify Assigned Role" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:36.727" endtime="20230821 16:44:36.727"/>
+</kw>
+<if>
+<branch type="IF" condition="${Row_Count} == 1">
+<kw name="Click on Map Role button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:36.727" endtime="20230821 16:44:36.727"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:36.727" endtime="20230821 16:44:36.727"/>
+</kw>
+<kw name="Click on Role Button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:36.727" endtime="20230821 16:44:36.727"/>
+</kw>
+<kw name="Select Approver checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:36.727" endtime="20230821 16:44:36.727"/>
+</kw>
+<kw name="Select Employee checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:36.727" endtime="20230821 16:44:36.727"/>
+</kw>
+<kw name="Select Establishment Incharge Clerk checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:36.727" endtime="20230821 16:44:36.727"/>
+</kw>
+<kw name="Select Establishment Incharge Officer checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:36.727" endtime="20230821 16:44:36.727"/>
+</kw>
+<kw name="Select Office Admin checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:36.727" endtime="20230821 16:44:36.727"/>
+</kw>
+<kw name="Click on Save button and verify Message" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:36.727" endtime="20230821 16:44:36.727"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:36.727" endtime="20230821 16:44:36.727"/>
+</kw>
+<kw name="Click on Ok button on Success Message Window" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:36.727" endtime="20230821 16:44:36.727"/>
+</kw>
+<status status="NOT RUN" starttime="20230821 16:44:36.727" endtime="20230821 16:44:36.727"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="NOT RUN" starttime="20230821 16:44:36.727" endtime="20230821 16:44:36.727"/>
+</continue>
+<status status="NOT RUN" starttime="20230821 16:44:36.727" endtime="20230821 16:44:36.727"/>
+</branch>
+<status status="NOT RUN" starttime="20230821 16:44:36.727" endtime="20230821 16:44:36.727"/>
+</if>
+<status status="NOT RUN" starttime="20230821 16:44:36.727" endtime="20230821 16:44:36.727"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="PASS" starttime="20230821 16:44:36.727" endtime="20230821 16:44:36.727"/>
+</continue>
+<status status="PASS" starttime="20230821 16:44:36.727" endtime="20230821 16:44:36.727"/>
+</branch>
+<status status="PASS" starttime="20230821 16:44:36.727" endtime="20230821 16:44:36.727"/>
+</if>
+<status status="PASS" starttime="20230821 16:44:36.727" endtime="20230821 16:44:36.727"/>
+</iter>
+<status status="PASS" starttime="20230821 16:44:36.727" endtime="20230821 16:44:36.727"/>
+</for>
+<status status="PASS" starttime="20230821 16:44:31.558" endtime="20230821 16:44:36.734"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="NOT RUN" starttime="20230821 16:44:36.734" endtime="20230821 16:44:36.734"/>
+</continue>
+<status status="NOT RUN" starttime="20230821 16:44:36.734" endtime="20230821 16:44:36.734"/>
+</branch>
+<status status="PASS" starttime="20230821 16:44:31.558" endtime="20230821 16:44:36.734"/>
+</if>
+<status status="PASS" starttime="20230821 16:44:31.558" endtime="20230821 16:44:36.734"/>
+</iter>
+<iter>
+<var name="${RegionOrDistrict}">object:null</var>
+<if>
+<branch type="IF" condition="'${RegionOrDistrict}' != '${DefaultValue}'">
+<kw name="Select Value as per Office level dropdown" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<arg>${RegionOrDistrict}</arg>
+<status status="NOT RUN" starttime="20230821 16:44:36.736" endtime="20230821 16:44:36.736"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:36.736" endtime="20230821 16:44:36.736"/>
+</kw>
+<kw name="Get List Items" library="SeleniumLibrary">
+<var>${OfficeNames}</var>
+<arg>${officeNameDropdownId}</arg>
+<arg>values=True</arg>
+<doc>Returns all labels or values of selection list ``locator``.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:36.736" endtime="20230821 16:44:36.736"/>
+</kw>
+<kw name="Log List" library="Collections">
+<arg>${OfficeNames}</arg>
+<doc>Logs the length and contents of the ``list`` using given ``level``.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:36.736" endtime="20230821 16:44:36.736"/>
+</kw>
+<for flavor="IN">
+<var>${OfficeName}</var>
+<value>@{OfficeNames}</value>
+<iter>
+<var name="${OfficeName}"/>
+<if>
+<branch type="IF" condition="'${OfficeName}' != '${DefaultValue}'">
+<kw name="Select Office Name" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<arg>${OfficeName}</arg>
+<status status="NOT RUN" starttime="20230821 16:44:36.736" endtime="20230821 16:44:36.736"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:36.736" endtime="20230821 16:44:36.736"/>
+</kw>
+<kw name="Click Filter button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:36.736" endtime="20230821 16:44:36.736"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:36.736" endtime="20230821 16:44:36.736"/>
+</kw>
+<kw name="Verify Assigned Role" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:36.736" endtime="20230821 16:44:36.736"/>
+</kw>
+<if>
+<branch type="IF" condition="${Row_Count} == 1">
+<kw name="Click on Map Role button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:36.736" endtime="20230821 16:44:36.736"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:36.736" endtime="20230821 16:44:36.736"/>
+</kw>
+<kw name="Click on Role Button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:36.736" endtime="20230821 16:44:36.736"/>
+</kw>
+<kw name="Select Approver checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:36.736" endtime="20230821 16:44:36.736"/>
+</kw>
+<kw name="Select Employee checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:36.736" endtime="20230821 16:44:36.736"/>
+</kw>
+<kw name="Select Establishment Incharge Clerk checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:36.736" endtime="20230821 16:44:36.736"/>
+</kw>
+<kw name="Select Establishment Incharge Officer checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:36.736" endtime="20230821 16:44:36.736"/>
+</kw>
+<kw name="Select Office Admin checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:36.736" endtime="20230821 16:44:36.736"/>
+</kw>
+<kw name="Click on Save button and verify Message" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:36.736" endtime="20230821 16:44:36.736"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:36.736" endtime="20230821 16:44:36.736"/>
+</kw>
+<kw name="Click on Ok button on Success Message Window" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:36.736" endtime="20230821 16:44:36.736"/>
+</kw>
+<status status="NOT RUN" starttime="20230821 16:44:36.736" endtime="20230821 16:44:36.736"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="NOT RUN" starttime="20230821 16:44:36.736" endtime="20230821 16:44:36.736"/>
+</continue>
+<status status="NOT RUN" starttime="20230821 16:44:36.736" endtime="20230821 16:44:36.736"/>
+</branch>
+<status status="NOT RUN" starttime="20230821 16:44:36.736" endtime="20230821 16:44:36.736"/>
+</if>
+<status status="NOT RUN" starttime="20230821 16:44:36.736" endtime="20230821 16:44:36.736"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="NOT RUN" starttime="20230821 16:44:36.743" endtime="20230821 16:44:36.743"/>
+</continue>
+<status status="NOT RUN" starttime="20230821 16:44:36.743" endtime="20230821 16:44:36.743"/>
+</branch>
+<status status="NOT RUN" starttime="20230821 16:44:36.736" endtime="20230821 16:44:36.743"/>
+</if>
+<status status="NOT RUN" starttime="20230821 16:44:36.736" endtime="20230821 16:44:36.743"/>
+</iter>
+<status status="NOT RUN" starttime="20230821 16:44:36.736" endtime="20230821 16:44:36.743"/>
+</for>
+<status status="NOT RUN" starttime="20230821 16:44:36.734" endtime="20230821 16:44:36.743"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="PASS" starttime="20230821 16:44:36.743" endtime="20230821 16:44:36.743"/>
+</continue>
+<status status="PASS" starttime="20230821 16:44:36.743" endtime="20230821 16:44:36.743"/>
+</branch>
+<status status="PASS" starttime="20230821 16:44:36.734" endtime="20230821 16:44:36.743"/>
+</if>
+<status status="PASS" starttime="20230821 16:44:36.734" endtime="20230821 16:44:36.743"/>
+</iter>
+<iter>
+<var name="${RegionOrDistrict}">number:9</var>
+<if>
+<branch type="IF" condition="'${RegionOrDistrict}' != '${DefaultValue}'">
+<kw name="Select Value as per Office level dropdown" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<arg>${RegionOrDistrict}</arg>
+<kw name="Select From List By Value" library="SeleniumLibrary">
+<arg>${regionOrDistrictDropdownId}</arg>
+<arg>${DistrictOrRegion}</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<msg timestamp="20230821 16:44:36.743" level="INFO">Selecting options from selection list 'ddlDynamic' by value number:9.</msg>
+<status status="PASS" starttime="20230821 16:44:36.743" endtime="20230821 16:44:36.872"/>
+</kw>
+<status status="PASS" starttime="20230821 16:44:36.743" endtime="20230821 16:44:36.874"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20230821 16:44:41.874" level="INFO">Slept 5 seconds</msg>
+<status status="PASS" starttime="20230821 16:44:36.874" endtime="20230821 16:44:41.874"/>
+</kw>
+<kw name="Get List Items" library="SeleniumLibrary">
+<var>${OfficeNames}</var>
+<arg>${officeNameDropdownId}</arg>
+<arg>values=True</arg>
+<doc>Returns all labels or values of selection list ``locator``.</doc>
+<msg timestamp="20230821 16:44:41.963" level="INFO">${OfficeNames} = ['object:null', 'number:9750']</msg>
+<status status="PASS" starttime="20230821 16:44:41.874" endtime="20230821 16:44:41.963"/>
+</kw>
+<kw name="Log List" library="Collections">
+<arg>${OfficeNames}</arg>
+<doc>Logs the length and contents of the ``list`` using given ``level``.</doc>
+<msg timestamp="20230821 16:44:41.963" level="INFO">List length is 2 and it contains following items:
+0: object:null
+1: number:9750</msg>
+<status status="PASS" starttime="20230821 16:44:41.963" endtime="20230821 16:44:41.963"/>
+</kw>
+<for flavor="IN">
+<var>${OfficeName}</var>
+<value>@{OfficeNames}</value>
+<iter>
+<var name="${OfficeName}">object:null</var>
+<if>
+<branch type="IF" condition="'${OfficeName}' != '${DefaultValue}'">
+<kw name="Select Office Name" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<arg>${OfficeName}</arg>
+<status status="NOT RUN" starttime="20230821 16:44:41.971" endtime="20230821 16:44:41.971"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:41.971" endtime="20230821 16:44:41.971"/>
+</kw>
+<kw name="Click Filter button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:41.971" endtime="20230821 16:44:41.971"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:41.971" endtime="20230821 16:44:41.971"/>
+</kw>
+<kw name="Verify Assigned Role" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:41.971" endtime="20230821 16:44:41.971"/>
+</kw>
+<if>
+<branch type="IF" condition="${Row_Count} == 1">
+<kw name="Click on Map Role button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:41.971" endtime="20230821 16:44:41.971"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:41.971" endtime="20230821 16:44:41.971"/>
+</kw>
+<kw name="Click on Role Button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:41.971" endtime="20230821 16:44:41.971"/>
+</kw>
+<kw name="Select Approver checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:41.971" endtime="20230821 16:44:41.971"/>
+</kw>
+<kw name="Select Employee checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:41.971" endtime="20230821 16:44:41.971"/>
+</kw>
+<kw name="Select Establishment Incharge Clerk checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:41.971" endtime="20230821 16:44:41.971"/>
+</kw>
+<kw name="Select Establishment Incharge Officer checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:41.971" endtime="20230821 16:44:41.971"/>
+</kw>
+<kw name="Select Office Admin checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:41.971" endtime="20230821 16:44:41.971"/>
+</kw>
+<kw name="Click on Save button and verify Message" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:41.971" endtime="20230821 16:44:41.971"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:41.971" endtime="20230821 16:44:41.971"/>
+</kw>
+<kw name="Click on Ok button on Success Message Window" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:41.971" endtime="20230821 16:44:41.971"/>
+</kw>
+<status status="NOT RUN" starttime="20230821 16:44:41.971" endtime="20230821 16:44:41.971"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="NOT RUN" starttime="20230821 16:44:41.971" endtime="20230821 16:44:41.971"/>
+</continue>
+<status status="NOT RUN" starttime="20230821 16:44:41.971" endtime="20230821 16:44:41.979"/>
+</branch>
+<status status="NOT RUN" starttime="20230821 16:44:41.971" endtime="20230821 16:44:41.979"/>
+</if>
+<status status="NOT RUN" starttime="20230821 16:44:41.963" endtime="20230821 16:44:41.979"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="PASS" starttime="20230821 16:44:41.979" endtime="20230821 16:44:41.979"/>
+</continue>
+<status status="PASS" starttime="20230821 16:44:41.979" endtime="20230821 16:44:41.979"/>
+</branch>
+<status status="PASS" starttime="20230821 16:44:41.963" endtime="20230821 16:44:41.979"/>
+</if>
+<status status="PASS" starttime="20230821 16:44:41.963" endtime="20230821 16:44:41.979"/>
+</iter>
+<iter>
+<var name="${OfficeName}">number:9750</var>
+<if>
+<branch type="IF" condition="'${OfficeName}' != '${DefaultValue}'">
+<kw name="Select Office Name" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<arg>${OfficeName}</arg>
+<kw name="Select From List By Value" library="SeleniumLibrary">
+<arg>${officeNameDropdownId}</arg>
+<arg>${OfficeName}</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<msg timestamp="20230821 16:44:41.979" level="INFO">Selecting options from selection list 'Office_Id' by value number:9750.</msg>
+<status status="PASS" starttime="20230821 16:44:41.979" endtime="20230821 16:44:42.092"/>
+</kw>
+<status status="PASS" starttime="20230821 16:44:41.979" endtime="20230821 16:44:42.092"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20230821 16:44:44.100" level="INFO">Slept 2 seconds</msg>
+<status status="PASS" starttime="20230821 16:44:42.092" endtime="20230821 16:44:44.100"/>
+</kw>
+<kw name="Click Filter button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<kw name="Click Element" library="SeleniumLibrary">
+<arg>${filterButton}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20230821 16:44:44.103" level="INFO">Clicking element 'xpath:(//input[@value="Filter"])'.</msg>
+<status status="PASS" starttime="20230821 16:44:44.100" endtime="20230821 16:44:44.187"/>
+</kw>
+<status status="PASS" starttime="20230821 16:44:44.100" endtime="20230821 16:44:44.187"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20230821 16:44:46.187" level="INFO">Slept 2 seconds</msg>
+<status status="PASS" starttime="20230821 16:44:44.187" endtime="20230821 16:44:46.187"/>
+</kw>
+<kw name="Verify Assigned Role" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<kw name="Get Element Count" library="SeleniumLibrary">
+<var>${Row_Count}</var>
+<arg>${assignedRoles}</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<msg timestamp="20230821 16:44:46.214" level="INFO">${Row_Count} = 6</msg>
+<status status="PASS" starttime="20230821 16:44:46.187" endtime="20230821 16:44:46.214"/>
+</kw>
+<kw name="Set Global Variable" library="BuiltIn">
+<arg>${Row_Count}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<msg timestamp="20230821 16:44:46.214" level="INFO">${Row_Count} = 6</msg>
+<status status="PASS" starttime="20230821 16:44:46.214" endtime="20230821 16:44:46.214"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>${Row_Count}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20230821 16:44:46.214" level="INFO">6</msg>
+<status status="PASS" starttime="20230821 16:44:46.214" endtime="20230821 16:44:46.214"/>
+</kw>
+<status status="PASS" starttime="20230821 16:44:46.187" endtime="20230821 16:44:46.214"/>
+</kw>
+<if>
+<branch type="IF" condition="${Row_Count} == 1">
+<kw name="Click on Map Role button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:46.214" endtime="20230821 16:44:46.214"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:46.214" endtime="20230821 16:44:46.214"/>
+</kw>
+<kw name="Click on Role Button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:46.214" endtime="20230821 16:44:46.214"/>
+</kw>
+<kw name="Select Approver checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:46.214" endtime="20230821 16:44:46.214"/>
+</kw>
+<kw name="Select Employee checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:46.214" endtime="20230821 16:44:46.214"/>
+</kw>
+<kw name="Select Establishment Incharge Clerk checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:46.214" endtime="20230821 16:44:46.214"/>
+</kw>
+<kw name="Select Establishment Incharge Officer checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:46.214" endtime="20230821 16:44:46.214"/>
+</kw>
+<kw name="Select Office Admin checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:46.214" endtime="20230821 16:44:46.214"/>
+</kw>
+<kw name="Click on Save button and verify Message" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:46.214" endtime="20230821 16:44:46.214"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:46.214" endtime="20230821 16:44:46.214"/>
+</kw>
+<kw name="Click on Ok button on Success Message Window" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:46.214" endtime="20230821 16:44:46.214"/>
+</kw>
+<status status="NOT RUN" starttime="20230821 16:44:46.214" endtime="20230821 16:44:46.214"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="PASS" starttime="20230821 16:44:46.214" endtime="20230821 16:44:46.214"/>
+</continue>
+<status status="PASS" starttime="20230821 16:44:46.214" endtime="20230821 16:44:46.214"/>
+</branch>
+<status status="PASS" starttime="20230821 16:44:46.214" endtime="20230821 16:44:46.214"/>
+</if>
+<status status="PASS" starttime="20230821 16:44:41.979" endtime="20230821 16:44:46.214"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="NOT RUN" starttime="20230821 16:44:46.214" endtime="20230821 16:44:46.214"/>
+</continue>
+<status status="NOT RUN" starttime="20230821 16:44:46.214" endtime="20230821 16:44:46.214"/>
+</branch>
+<status status="PASS" starttime="20230821 16:44:41.979" endtime="20230821 16:44:46.214"/>
+</if>
+<status status="PASS" starttime="20230821 16:44:41.979" endtime="20230821 16:44:46.214"/>
+</iter>
+<status status="PASS" starttime="20230821 16:44:41.963" endtime="20230821 16:44:46.214"/>
+</for>
+<status status="PASS" starttime="20230821 16:44:36.743" endtime="20230821 16:44:46.222"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="NOT RUN" starttime="20230821 16:44:46.222" endtime="20230821 16:44:46.222"/>
+</continue>
+<status status="NOT RUN" starttime="20230821 16:44:46.222" endtime="20230821 16:44:46.222"/>
+</branch>
+<status status="PASS" starttime="20230821 16:44:36.743" endtime="20230821 16:44:46.222"/>
+</if>
+<status status="PASS" starttime="20230821 16:44:36.743" endtime="20230821 16:44:46.222"/>
+</iter>
+<iter>
+<var name="${RegionOrDistrict}">number:5</var>
+<if>
+<branch type="IF" condition="'${RegionOrDistrict}' != '${DefaultValue}'">
+<kw name="Select Value as per Office level dropdown" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<arg>${RegionOrDistrict}</arg>
+<kw name="Select From List By Value" library="SeleniumLibrary">
+<arg>${regionOrDistrictDropdownId}</arg>
+<arg>${DistrictOrRegion}</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<msg timestamp="20230821 16:44:46.222" level="INFO">Selecting options from selection list 'ddlDynamic' by value number:5.</msg>
+<status status="PASS" starttime="20230821 16:44:46.222" endtime="20230821 16:44:46.351"/>
+</kw>
+<status status="PASS" starttime="20230821 16:44:46.222" endtime="20230821 16:44:46.351"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20230821 16:44:51.351" level="INFO">Slept 5 seconds</msg>
+<status status="PASS" starttime="20230821 16:44:46.351" endtime="20230821 16:44:51.351"/>
+</kw>
+<kw name="Get List Items" library="SeleniumLibrary">
+<var>${OfficeNames}</var>
+<arg>${officeNameDropdownId}</arg>
+<arg>values=True</arg>
+<doc>Returns all labels or values of selection list ``locator``.</doc>
+<msg timestamp="20230821 16:44:51.442" level="INFO">${OfficeNames} = ['object:null', 'number:9763']</msg>
+<status status="PASS" starttime="20230821 16:44:51.351" endtime="20230821 16:44:51.442"/>
+</kw>
+<kw name="Log List" library="Collections">
+<arg>${OfficeNames}</arg>
+<doc>Logs the length and contents of the ``list`` using given ``level``.</doc>
+<msg timestamp="20230821 16:44:51.442" level="INFO">List length is 2 and it contains following items:
+0: object:null
+1: number:9763</msg>
+<status status="PASS" starttime="20230821 16:44:51.442" endtime="20230821 16:44:51.442"/>
+</kw>
+<for flavor="IN">
+<var>${OfficeName}</var>
+<value>@{OfficeNames}</value>
+<iter>
+<var name="${OfficeName}">object:null</var>
+<if>
+<branch type="IF" condition="'${OfficeName}' != '${DefaultValue}'">
+<kw name="Select Office Name" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<arg>${OfficeName}</arg>
+<status status="NOT RUN" starttime="20230821 16:44:51.442" endtime="20230821 16:44:51.450"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:51.450" endtime="20230821 16:44:51.450"/>
+</kw>
+<kw name="Click Filter button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:51.450" endtime="20230821 16:44:51.450"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:51.450" endtime="20230821 16:44:51.450"/>
+</kw>
+<kw name="Verify Assigned Role" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:51.450" endtime="20230821 16:44:51.450"/>
+</kw>
+<if>
+<branch type="IF" condition="${Row_Count} == 1">
+<kw name="Click on Map Role button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:51.450" endtime="20230821 16:44:51.450"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:51.450" endtime="20230821 16:44:51.450"/>
+</kw>
+<kw name="Click on Role Button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:51.450" endtime="20230821 16:44:51.450"/>
+</kw>
+<kw name="Select Approver checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:51.450" endtime="20230821 16:44:51.450"/>
+</kw>
+<kw name="Select Employee checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:51.450" endtime="20230821 16:44:51.450"/>
+</kw>
+<kw name="Select Establishment Incharge Clerk checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:51.450" endtime="20230821 16:44:51.450"/>
+</kw>
+<kw name="Select Establishment Incharge Officer checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:51.450" endtime="20230821 16:44:51.450"/>
+</kw>
+<kw name="Select Office Admin checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:51.450" endtime="20230821 16:44:51.450"/>
+</kw>
+<kw name="Click on Save button and verify Message" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:51.450" endtime="20230821 16:44:51.450"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:51.458" endtime="20230821 16:44:51.458"/>
+</kw>
+<kw name="Click on Ok button on Success Message Window" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:51.458" endtime="20230821 16:44:51.458"/>
+</kw>
+<status status="NOT RUN" starttime="20230821 16:44:51.450" endtime="20230821 16:44:51.458"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="NOT RUN" starttime="20230821 16:44:51.458" endtime="20230821 16:44:51.458"/>
+</continue>
+<status status="NOT RUN" starttime="20230821 16:44:51.458" endtime="20230821 16:44:51.458"/>
+</branch>
+<status status="NOT RUN" starttime="20230821 16:44:51.450" endtime="20230821 16:44:51.458"/>
+</if>
+<status status="NOT RUN" starttime="20230821 16:44:51.442" endtime="20230821 16:44:51.458"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="PASS" starttime="20230821 16:44:51.458" endtime="20230821 16:44:51.458"/>
+</continue>
+<status status="PASS" starttime="20230821 16:44:51.458" endtime="20230821 16:44:51.458"/>
+</branch>
+<status status="PASS" starttime="20230821 16:44:51.442" endtime="20230821 16:44:51.458"/>
+</if>
+<status status="PASS" starttime="20230821 16:44:51.442" endtime="20230821 16:44:51.458"/>
+</iter>
+<iter>
+<var name="${OfficeName}">number:9763</var>
+<if>
+<branch type="IF" condition="'${OfficeName}' != '${DefaultValue}'">
+<kw name="Select Office Name" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<arg>${OfficeName}</arg>
+<kw name="Select From List By Value" library="SeleniumLibrary">
+<arg>${officeNameDropdownId}</arg>
+<arg>${OfficeName}</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<msg timestamp="20230821 16:44:51.466" level="INFO">Selecting options from selection list 'Office_Id' by value number:9763.</msg>
+<status status="PASS" starttime="20230821 16:44:51.458" endtime="20230821 16:44:51.592"/>
+</kw>
+<status status="PASS" starttime="20230821 16:44:51.458" endtime="20230821 16:44:51.592"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20230821 16:44:53.593" level="INFO">Slept 2 seconds</msg>
+<status status="PASS" starttime="20230821 16:44:51.592" endtime="20230821 16:44:53.593"/>
+</kw>
+<kw name="Click Filter button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<kw name="Click Element" library="SeleniumLibrary">
+<arg>${filterButton}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20230821 16:44:53.593" level="INFO">Clicking element 'xpath:(//input[@value="Filter"])'.</msg>
+<status status="PASS" starttime="20230821 16:44:53.593" endtime="20230821 16:44:53.682"/>
+</kw>
+<status status="PASS" starttime="20230821 16:44:53.593" endtime="20230821 16:44:53.682"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20230821 16:44:55.689" level="INFO">Slept 2 seconds</msg>
+<status status="PASS" starttime="20230821 16:44:53.682" endtime="20230821 16:44:55.689"/>
+</kw>
+<kw name="Verify Assigned Role" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<kw name="Get Element Count" library="SeleniumLibrary">
+<var>${Row_Count}</var>
+<arg>${assignedRoles}</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<msg timestamp="20230821 16:44:55.710" level="INFO">${Row_Count} = 6</msg>
+<status status="PASS" starttime="20230821 16:44:55.689" endtime="20230821 16:44:55.710"/>
+</kw>
+<kw name="Set Global Variable" library="BuiltIn">
+<arg>${Row_Count}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<msg timestamp="20230821 16:44:55.718" level="INFO">${Row_Count} = 6</msg>
+<status status="PASS" starttime="20230821 16:44:55.718" endtime="20230821 16:44:55.718"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>${Row_Count}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20230821 16:44:55.718" level="INFO">6</msg>
+<status status="PASS" starttime="20230821 16:44:55.718" endtime="20230821 16:44:55.718"/>
+</kw>
+<status status="PASS" starttime="20230821 16:44:55.689" endtime="20230821 16:44:55.718"/>
+</kw>
+<if>
+<branch type="IF" condition="${Row_Count} == 1">
+<kw name="Click on Map Role button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:55.718" endtime="20230821 16:44:55.718"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:55.718" endtime="20230821 16:44:55.718"/>
+</kw>
+<kw name="Click on Role Button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:55.718" endtime="20230821 16:44:55.718"/>
+</kw>
+<kw name="Select Approver checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:55.718" endtime="20230821 16:44:55.718"/>
+</kw>
+<kw name="Select Employee checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:55.718" endtime="20230821 16:44:55.718"/>
+</kw>
+<kw name="Select Establishment Incharge Clerk checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:55.718" endtime="20230821 16:44:55.718"/>
+</kw>
+<kw name="Select Establishment Incharge Officer checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:55.718" endtime="20230821 16:44:55.718"/>
+</kw>
+<kw name="Select Office Admin checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:55.718" endtime="20230821 16:44:55.718"/>
+</kw>
+<kw name="Click on Save button and verify Message" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:55.718" endtime="20230821 16:44:55.718"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:44:55.718" endtime="20230821 16:44:55.718"/>
+</kw>
+<kw name="Click on Ok button on Success Message Window" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:44:55.718" endtime="20230821 16:44:55.718"/>
+</kw>
+<status status="NOT RUN" starttime="20230821 16:44:55.718" endtime="20230821 16:44:55.718"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="PASS" starttime="20230821 16:44:55.718" endtime="20230821 16:44:55.718"/>
+</continue>
+<status status="PASS" starttime="20230821 16:44:55.718" endtime="20230821 16:44:55.718"/>
+</branch>
+<status status="PASS" starttime="20230821 16:44:55.718" endtime="20230821 16:44:55.718"/>
+</if>
+<status status="PASS" starttime="20230821 16:44:51.458" endtime="20230821 16:44:55.718"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="NOT RUN" starttime="20230821 16:44:55.718" endtime="20230821 16:44:55.718"/>
+</continue>
+<status status="NOT RUN" starttime="20230821 16:44:55.718" endtime="20230821 16:44:55.718"/>
+</branch>
+<status status="PASS" starttime="20230821 16:44:51.458" endtime="20230821 16:44:55.718"/>
+</if>
+<status status="PASS" starttime="20230821 16:44:51.458" endtime="20230821 16:44:55.718"/>
+</iter>
+<status status="PASS" starttime="20230821 16:44:51.442" endtime="20230821 16:44:55.718"/>
+</for>
+<status status="PASS" starttime="20230821 16:44:46.222" endtime="20230821 16:44:55.718"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="NOT RUN" starttime="20230821 16:44:55.718" endtime="20230821 16:44:55.718"/>
+</continue>
+<status status="NOT RUN" starttime="20230821 16:44:55.718" endtime="20230821 16:44:55.718"/>
+</branch>
+<status status="PASS" starttime="20230821 16:44:46.222" endtime="20230821 16:44:55.718"/>
+</if>
+<status status="PASS" starttime="20230821 16:44:46.222" endtime="20230821 16:44:55.718"/>
+</iter>
+<iter>
+<var name="${RegionOrDistrict}">number:4</var>
+<if>
+<branch type="IF" condition="'${RegionOrDistrict}' != '${DefaultValue}'">
+<kw name="Select Value as per Office level dropdown" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<arg>${RegionOrDistrict}</arg>
+<kw name="Select From List By Value" library="SeleniumLibrary">
+<arg>${regionOrDistrictDropdownId}</arg>
+<arg>${DistrictOrRegion}</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<msg timestamp="20230821 16:44:55.727" level="INFO">Selecting options from selection list 'ddlDynamic' by value number:4.</msg>
+<status status="PASS" starttime="20230821 16:44:55.727" endtime="20230821 16:44:55.856"/>
+</kw>
+<status status="PASS" starttime="20230821 16:44:55.726" endtime="20230821 16:44:55.856"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20230821 16:45:00.857" level="INFO">Slept 5 seconds</msg>
+<status status="PASS" starttime="20230821 16:44:55.856" endtime="20230821 16:45:00.857"/>
+</kw>
+<kw name="Get List Items" library="SeleniumLibrary">
+<var>${OfficeNames}</var>
+<arg>${officeNameDropdownId}</arg>
+<arg>values=True</arg>
+<doc>Returns all labels or values of selection list ``locator``.</doc>
+<msg timestamp="20230821 16:45:00.959" level="INFO">${OfficeNames} = ['object:null', 'number:9761']</msg>
+<status status="PASS" starttime="20230821 16:45:00.858" endtime="20230821 16:45:00.959"/>
+</kw>
+<kw name="Log List" library="Collections">
+<arg>${OfficeNames}</arg>
+<doc>Logs the length and contents of the ``list`` using given ``level``.</doc>
+<msg timestamp="20230821 16:45:00.959" level="INFO">List length is 2 and it contains following items:
+0: object:null
+1: number:9761</msg>
+<status status="PASS" starttime="20230821 16:45:00.959" endtime="20230821 16:45:00.959"/>
+</kw>
+<for flavor="IN">
+<var>${OfficeName}</var>
+<value>@{OfficeNames}</value>
+<iter>
+<var name="${OfficeName}">object:null</var>
+<if>
+<branch type="IF" condition="'${OfficeName}' != '${DefaultValue}'">
+<kw name="Select Office Name" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<arg>${OfficeName}</arg>
+<status status="NOT RUN" starttime="20230821 16:45:00.959" endtime="20230821 16:45:00.959"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:45:00.959" endtime="20230821 16:45:00.959"/>
+</kw>
+<kw name="Click Filter button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:00.959" endtime="20230821 16:45:00.959"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:45:00.959" endtime="20230821 16:45:00.959"/>
+</kw>
+<kw name="Verify Assigned Role" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:00.959" endtime="20230821 16:45:00.959"/>
+</kw>
+<if>
+<branch type="IF" condition="${Row_Count} == 1">
+<kw name="Click on Map Role button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:00.959" endtime="20230821 16:45:00.959"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:45:00.963" endtime="20230821 16:45:00.963"/>
+</kw>
+<kw name="Click on Role Button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:00.963" endtime="20230821 16:45:00.963"/>
+</kw>
+<kw name="Select Approver checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:00.963" endtime="20230821 16:45:00.963"/>
+</kw>
+<kw name="Select Employee checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:00.963" endtime="20230821 16:45:00.963"/>
+</kw>
+<kw name="Select Establishment Incharge Clerk checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:00.963" endtime="20230821 16:45:00.963"/>
+</kw>
+<kw name="Select Establishment Incharge Officer checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:00.963" endtime="20230821 16:45:00.963"/>
+</kw>
+<kw name="Select Office Admin checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:00.963" endtime="20230821 16:45:00.963"/>
+</kw>
+<kw name="Click on Save button and verify Message" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:00.963" endtime="20230821 16:45:00.963"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:45:00.963" endtime="20230821 16:45:00.963"/>
+</kw>
+<kw name="Click on Ok button on Success Message Window" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:00.963" endtime="20230821 16:45:00.963"/>
+</kw>
+<status status="NOT RUN" starttime="20230821 16:45:00.959" endtime="20230821 16:45:00.963"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="NOT RUN" starttime="20230821 16:45:00.963" endtime="20230821 16:45:00.963"/>
+</continue>
+<status status="NOT RUN" starttime="20230821 16:45:00.963" endtime="20230821 16:45:00.963"/>
+</branch>
+<status status="NOT RUN" starttime="20230821 16:45:00.959" endtime="20230821 16:45:00.963"/>
+</if>
+<status status="NOT RUN" starttime="20230821 16:45:00.959" endtime="20230821 16:45:00.963"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="PASS" starttime="20230821 16:45:00.963" endtime="20230821 16:45:00.963"/>
+</continue>
+<status status="PASS" starttime="20230821 16:45:00.963" endtime="20230821 16:45:00.963"/>
+</branch>
+<status status="PASS" starttime="20230821 16:45:00.959" endtime="20230821 16:45:00.963"/>
+</if>
+<status status="PASS" starttime="20230821 16:45:00.959" endtime="20230821 16:45:00.963"/>
+</iter>
+<iter>
+<var name="${OfficeName}">number:9761</var>
+<if>
+<branch type="IF" condition="'${OfficeName}' != '${DefaultValue}'">
+<kw name="Select Office Name" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<arg>${OfficeName}</arg>
+<kw name="Select From List By Value" library="SeleniumLibrary">
+<arg>${officeNameDropdownId}</arg>
+<arg>${OfficeName}</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<msg timestamp="20230821 16:45:00.963" level="INFO">Selecting options from selection list 'Office_Id' by value number:9761.</msg>
+<status status="PASS" starttime="20230821 16:45:00.963" endtime="20230821 16:45:01.101"/>
+</kw>
+<status status="PASS" starttime="20230821 16:45:00.963" endtime="20230821 16:45:01.101"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20230821 16:45:03.102" level="INFO">Slept 2 seconds</msg>
+<status status="PASS" starttime="20230821 16:45:01.101" endtime="20230821 16:45:03.102"/>
+</kw>
+<kw name="Click Filter button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<kw name="Click Element" library="SeleniumLibrary">
+<arg>${filterButton}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20230821 16:45:03.102" level="INFO">Clicking element 'xpath:(//input[@value="Filter"])'.</msg>
+<status status="PASS" starttime="20230821 16:45:03.102" endtime="20230821 16:45:03.195"/>
+</kw>
+<status status="PASS" starttime="20230821 16:45:03.102" endtime="20230821 16:45:03.195"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20230821 16:45:05.196" level="INFO">Slept 2 seconds</msg>
+<status status="PASS" starttime="20230821 16:45:03.195" endtime="20230821 16:45:05.196"/>
+</kw>
+<kw name="Verify Assigned Role" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<kw name="Get Element Count" library="SeleniumLibrary">
+<var>${Row_Count}</var>
+<arg>${assignedRoles}</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<msg timestamp="20230821 16:45:05.225" level="INFO">${Row_Count} = 6</msg>
+<status status="PASS" starttime="20230821 16:45:05.196" endtime="20230821 16:45:05.225"/>
+</kw>
+<kw name="Set Global Variable" library="BuiltIn">
+<arg>${Row_Count}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<msg timestamp="20230821 16:45:05.225" level="INFO">${Row_Count} = 6</msg>
+<status status="PASS" starttime="20230821 16:45:05.225" endtime="20230821 16:45:05.225"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>${Row_Count}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20230821 16:45:05.225" level="INFO">6</msg>
+<status status="PASS" starttime="20230821 16:45:05.225" endtime="20230821 16:45:05.225"/>
+</kw>
+<status status="PASS" starttime="20230821 16:45:05.196" endtime="20230821 16:45:05.225"/>
+</kw>
+<if>
+<branch type="IF" condition="${Row_Count} == 1">
+<kw name="Click on Map Role button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:05.225" endtime="20230821 16:45:05.225"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:45:05.225" endtime="20230821 16:45:05.225"/>
+</kw>
+<kw name="Click on Role Button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:05.225" endtime="20230821 16:45:05.225"/>
+</kw>
+<kw name="Select Approver checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:05.225" endtime="20230821 16:45:05.225"/>
+</kw>
+<kw name="Select Employee checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:05.225" endtime="20230821 16:45:05.225"/>
+</kw>
+<kw name="Select Establishment Incharge Clerk checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:05.225" endtime="20230821 16:45:05.225"/>
+</kw>
+<kw name="Select Establishment Incharge Officer checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:05.225" endtime="20230821 16:45:05.225"/>
+</kw>
+<kw name="Select Office Admin checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:05.225" endtime="20230821 16:45:05.225"/>
+</kw>
+<kw name="Click on Save button and verify Message" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:05.233" endtime="20230821 16:45:05.233"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:45:05.233" endtime="20230821 16:45:05.233"/>
+</kw>
+<kw name="Click on Ok button on Success Message Window" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:05.233" endtime="20230821 16:45:05.233"/>
+</kw>
+<status status="NOT RUN" starttime="20230821 16:45:05.225" endtime="20230821 16:45:05.233"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="PASS" starttime="20230821 16:45:05.233" endtime="20230821 16:45:05.233"/>
+</continue>
+<status status="PASS" starttime="20230821 16:45:05.233" endtime="20230821 16:45:05.233"/>
+</branch>
+<status status="PASS" starttime="20230821 16:45:05.225" endtime="20230821 16:45:05.233"/>
+</if>
+<status status="PASS" starttime="20230821 16:45:00.963" endtime="20230821 16:45:05.233"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="NOT RUN" starttime="20230821 16:45:05.233" endtime="20230821 16:45:05.233"/>
+</continue>
+<status status="NOT RUN" starttime="20230821 16:45:05.233" endtime="20230821 16:45:05.233"/>
+</branch>
+<status status="PASS" starttime="20230821 16:45:00.963" endtime="20230821 16:45:05.233"/>
+</if>
+<status status="PASS" starttime="20230821 16:45:00.963" endtime="20230821 16:45:05.233"/>
+</iter>
+<status status="PASS" starttime="20230821 16:45:00.959" endtime="20230821 16:45:05.233"/>
+</for>
+<status status="PASS" starttime="20230821 16:44:55.718" endtime="20230821 16:45:05.233"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="NOT RUN" starttime="20230821 16:45:05.233" endtime="20230821 16:45:05.233"/>
+</continue>
+<status status="NOT RUN" starttime="20230821 16:45:05.233" endtime="20230821 16:45:05.233"/>
+</branch>
+<status status="PASS" starttime="20230821 16:44:55.718" endtime="20230821 16:45:05.233"/>
+</if>
+<status status="PASS" starttime="20230821 16:44:55.718" endtime="20230821 16:45:05.233"/>
+</iter>
+<iter>
+<var name="${RegionOrDistrict}">number:2</var>
+<if>
+<branch type="IF" condition="'${RegionOrDistrict}' != '${DefaultValue}'">
+<kw name="Select Value as per Office level dropdown" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<arg>${RegionOrDistrict}</arg>
+<kw name="Select From List By Value" library="SeleniumLibrary">
+<arg>${regionOrDistrictDropdownId}</arg>
+<arg>${DistrictOrRegion}</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<msg timestamp="20230821 16:45:05.233" level="INFO">Selecting options from selection list 'ddlDynamic' by value number:2.</msg>
+<status status="PASS" starttime="20230821 16:45:05.233" endtime="20230821 16:45:05.370"/>
+</kw>
+<status status="PASS" starttime="20230821 16:45:05.233" endtime="20230821 16:45:05.370"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20230821 16:45:10.371" level="INFO">Slept 5 seconds</msg>
+<status status="PASS" starttime="20230821 16:45:05.370" endtime="20230821 16:45:10.371"/>
+</kw>
+<kw name="Get List Items" library="SeleniumLibrary">
+<var>${OfficeNames}</var>
+<arg>${officeNameDropdownId}</arg>
+<arg>values=True</arg>
+<doc>Returns all labels or values of selection list ``locator``.</doc>
+<msg timestamp="20230821 16:45:10.490" level="INFO">${OfficeNames} = ['object:null', 'number:9749']</msg>
+<status status="PASS" starttime="20230821 16:45:10.371" endtime="20230821 16:45:10.490"/>
+</kw>
+<kw name="Log List" library="Collections">
+<arg>${OfficeNames}</arg>
+<doc>Logs the length and contents of the ``list`` using given ``level``.</doc>
+<msg timestamp="20230821 16:45:10.490" level="INFO">List length is 2 and it contains following items:
+0: object:null
+1: number:9749</msg>
+<status status="PASS" starttime="20230821 16:45:10.490" endtime="20230821 16:45:10.490"/>
+</kw>
+<for flavor="IN">
+<var>${OfficeName}</var>
+<value>@{OfficeNames}</value>
+<iter>
+<var name="${OfficeName}">object:null</var>
+<if>
+<branch type="IF" condition="'${OfficeName}' != '${DefaultValue}'">
+<kw name="Select Office Name" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<arg>${OfficeName}</arg>
+<status status="NOT RUN" starttime="20230821 16:45:10.490" endtime="20230821 16:45:10.490"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:45:10.490" endtime="20230821 16:45:10.490"/>
+</kw>
+<kw name="Click Filter button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:10.490" endtime="20230821 16:45:10.490"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:45:10.490" endtime="20230821 16:45:10.490"/>
+</kw>
+<kw name="Verify Assigned Role" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:10.490" endtime="20230821 16:45:10.490"/>
+</kw>
+<if>
+<branch type="IF" condition="${Row_Count} == 1">
+<kw name="Click on Map Role button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:10.490" endtime="20230821 16:45:10.490"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:45:10.490" endtime="20230821 16:45:10.490"/>
+</kw>
+<kw name="Click on Role Button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:10.490" endtime="20230821 16:45:10.490"/>
+</kw>
+<kw name="Select Approver checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:10.490" endtime="20230821 16:45:10.490"/>
+</kw>
+<kw name="Select Employee checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:10.490" endtime="20230821 16:45:10.490"/>
+</kw>
+<kw name="Select Establishment Incharge Clerk checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:10.490" endtime="20230821 16:45:10.490"/>
+</kw>
+<kw name="Select Establishment Incharge Officer checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:10.490" endtime="20230821 16:45:10.490"/>
+</kw>
+<kw name="Select Office Admin checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:10.490" endtime="20230821 16:45:10.490"/>
+</kw>
+<kw name="Click on Save button and verify Message" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:10.490" endtime="20230821 16:45:10.490"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:45:10.498" endtime="20230821 16:45:10.498"/>
+</kw>
+<kw name="Click on Ok button on Success Message Window" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:10.498" endtime="20230821 16:45:10.498"/>
+</kw>
+<status status="NOT RUN" starttime="20230821 16:45:10.490" endtime="20230821 16:45:10.498"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="NOT RUN" starttime="20230821 16:45:10.498" endtime="20230821 16:45:10.498"/>
+</continue>
+<status status="NOT RUN" starttime="20230821 16:45:10.498" endtime="20230821 16:45:10.498"/>
+</branch>
+<status status="NOT RUN" starttime="20230821 16:45:10.490" endtime="20230821 16:45:10.498"/>
+</if>
+<status status="NOT RUN" starttime="20230821 16:45:10.490" endtime="20230821 16:45:10.498"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="PASS" starttime="20230821 16:45:10.498" endtime="20230821 16:45:10.498"/>
+</continue>
+<status status="PASS" starttime="20230821 16:45:10.498" endtime="20230821 16:45:10.498"/>
+</branch>
+<status status="PASS" starttime="20230821 16:45:10.490" endtime="20230821 16:45:10.498"/>
+</if>
+<status status="PASS" starttime="20230821 16:45:10.490" endtime="20230821 16:45:10.498"/>
+</iter>
+<iter>
+<var name="${OfficeName}">number:9749</var>
+<if>
+<branch type="IF" condition="'${OfficeName}' != '${DefaultValue}'">
+<kw name="Select Office Name" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<arg>${OfficeName}</arg>
+<kw name="Select From List By Value" library="SeleniumLibrary">
+<arg>${officeNameDropdownId}</arg>
+<arg>${OfficeName}</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<msg timestamp="20230821 16:45:10.498" level="INFO">Selecting options from selection list 'Office_Id' by value number:9749.</msg>
+<status status="PASS" starttime="20230821 16:45:10.498" endtime="20230821 16:45:10.659"/>
+</kw>
+<status status="PASS" starttime="20230821 16:45:10.498" endtime="20230821 16:45:10.659"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20230821 16:45:12.660" level="INFO">Slept 2 seconds</msg>
+<status status="PASS" starttime="20230821 16:45:10.659" endtime="20230821 16:45:12.660"/>
+</kw>
+<kw name="Click Filter button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<kw name="Click Element" library="SeleniumLibrary">
+<arg>${filterButton}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20230821 16:45:12.660" level="INFO">Clicking element 'xpath:(//input[@value="Filter"])'.</msg>
+<status status="PASS" starttime="20230821 16:45:12.660" endtime="20230821 16:45:12.786"/>
+</kw>
+<status status="PASS" starttime="20230821 16:45:12.660" endtime="20230821 16:45:12.786"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20230821 16:45:14.788" level="INFO">Slept 2 seconds</msg>
+<status status="PASS" starttime="20230821 16:45:12.787" endtime="20230821 16:45:14.788"/>
+</kw>
+<kw name="Verify Assigned Role" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<kw name="Get Element Count" library="SeleniumLibrary">
+<var>${Row_Count}</var>
+<arg>${assignedRoles}</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<msg timestamp="20230821 16:45:14.808" level="INFO">${Row_Count} = 6</msg>
+<status status="PASS" starttime="20230821 16:45:14.789" endtime="20230821 16:45:14.808"/>
+</kw>
+<kw name="Set Global Variable" library="BuiltIn">
+<arg>${Row_Count}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<msg timestamp="20230821 16:45:14.810" level="INFO">${Row_Count} = 6</msg>
+<status status="PASS" starttime="20230821 16:45:14.808" endtime="20230821 16:45:14.810"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>${Row_Count}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20230821 16:45:14.810" level="INFO">6</msg>
+<status status="PASS" starttime="20230821 16:45:14.810" endtime="20230821 16:45:14.810"/>
+</kw>
+<status status="PASS" starttime="20230821 16:45:14.788" endtime="20230821 16:45:14.810"/>
+</kw>
+<if>
+<branch type="IF" condition="${Row_Count} == 1">
+<kw name="Click on Map Role button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:14.810" endtime="20230821 16:45:14.810"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:45:14.810" endtime="20230821 16:45:14.810"/>
+</kw>
+<kw name="Click on Role Button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:14.810" endtime="20230821 16:45:14.810"/>
+</kw>
+<kw name="Select Approver checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:14.810" endtime="20230821 16:45:14.810"/>
+</kw>
+<kw name="Select Employee checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:14.810" endtime="20230821 16:45:14.810"/>
+</kw>
+<kw name="Select Establishment Incharge Clerk checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:14.810" endtime="20230821 16:45:14.810"/>
+</kw>
+<kw name="Select Establishment Incharge Officer checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:14.810" endtime="20230821 16:45:14.810"/>
+</kw>
+<kw name="Select Office Admin checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:14.810" endtime="20230821 16:45:14.810"/>
+</kw>
+<kw name="Click on Save button and verify Message" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:14.810" endtime="20230821 16:45:14.810"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:45:14.810" endtime="20230821 16:45:14.810"/>
+</kw>
+<kw name="Click on Ok button on Success Message Window" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:14.810" endtime="20230821 16:45:14.810"/>
+</kw>
+<status status="NOT RUN" starttime="20230821 16:45:14.810" endtime="20230821 16:45:14.810"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="PASS" starttime="20230821 16:45:14.810" endtime="20230821 16:45:14.816"/>
+</continue>
+<status status="PASS" starttime="20230821 16:45:14.810" endtime="20230821 16:45:14.816"/>
+</branch>
+<status status="PASS" starttime="20230821 16:45:14.810" endtime="20230821 16:45:14.816"/>
+</if>
+<status status="PASS" starttime="20230821 16:45:10.498" endtime="20230821 16:45:14.816"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="NOT RUN" starttime="20230821 16:45:14.816" endtime="20230821 16:45:14.816"/>
+</continue>
+<status status="NOT RUN" starttime="20230821 16:45:14.816" endtime="20230821 16:45:14.816"/>
+</branch>
+<status status="PASS" starttime="20230821 16:45:10.498" endtime="20230821 16:45:14.816"/>
+</if>
+<status status="PASS" starttime="20230821 16:45:10.498" endtime="20230821 16:45:14.816"/>
+</iter>
+<status status="PASS" starttime="20230821 16:45:10.490" endtime="20230821 16:45:14.816"/>
+</for>
+<status status="PASS" starttime="20230821 16:45:05.233" endtime="20230821 16:45:14.816"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="NOT RUN" starttime="20230821 16:45:14.816" endtime="20230821 16:45:14.816"/>
+</continue>
+<status status="NOT RUN" starttime="20230821 16:45:14.816" endtime="20230821 16:45:14.816"/>
+</branch>
+<status status="PASS" starttime="20230821 16:45:05.233" endtime="20230821 16:45:14.816"/>
+</if>
+<status status="PASS" starttime="20230821 16:45:05.233" endtime="20230821 16:45:14.816"/>
+</iter>
+<iter>
+<var name="${RegionOrDistrict}">number:11</var>
+<if>
+<branch type="IF" condition="'${RegionOrDistrict}' != '${DefaultValue}'">
+<kw name="Select Value as per Office level dropdown" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<arg>${RegionOrDistrict}</arg>
+<kw name="Select From List By Value" library="SeleniumLibrary">
+<arg>${regionOrDistrictDropdownId}</arg>
+<arg>${DistrictOrRegion}</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<msg timestamp="20230821 16:45:14.816" level="INFO">Selecting options from selection list 'ddlDynamic' by value number:11.</msg>
+<status status="PASS" starttime="20230821 16:45:14.816" endtime="20230821 16:45:14.978"/>
+</kw>
+<status status="PASS" starttime="20230821 16:45:14.816" endtime="20230821 16:45:14.978"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20230821 16:45:19.979" level="INFO">Slept 5 seconds</msg>
+<status status="PASS" starttime="20230821 16:45:14.978" endtime="20230821 16:45:19.979"/>
+</kw>
+<kw name="Get List Items" library="SeleniumLibrary">
+<var>${OfficeNames}</var>
+<arg>${officeNameDropdownId}</arg>
+<arg>values=True</arg>
+<doc>Returns all labels or values of selection list ``locator``.</doc>
+<msg timestamp="20230821 16:45:19.989" level="WARN">Keyword 'Capture Page Screenshot' could not be run on failure: Message: no such window: target window already closed
+from unknown error: web view not found
+  (Session info: chrome=116.0.5845.97)
+Stacktrace:
+	GetHandleVerifier [0x00007FF6065852A2+57122]
+	(No symbol) [0x00007FF6064FEA92]
+	(No symbol) [0x00007FF6063CE3AB]
+	(No symbol) [0x00007FF6063AE1B9]
+	(No symbol) [0x00007FF60642B417]
+	(No symbol) [0x00007FF60643E24F]
+	(No symbol) [0x00007FF606426DB3]
+	(No symbol) [0x00007FF6063FD2B1]
+	(No symbol) [0x00007FF6063FE494]
+	GetHandleVerifier [0x00007FF60682EF82+2849794]
+	GetHandleVerifier [0x00007FF606881D24+3189156]
+	GetHandleVerifier [0x00007FF60687ACAF+3160367]
+	GetHandleVerifier [0x00007FF606616D06+653702]
+	(No symbol) [0x00007FF60650A208]
+	(No symbol) [0x00007FF6065062C4]
+	(No symbol) [0x00007FF6065063F6]
+	(No symbol) [0x00007FF6064F67A3]
+	BaseThreadInitThunk [0x00007FF85A76257D+29]
+	RtlUserThreadStart [0x00007FF85AC0AA78+40]
+</msg>
+<msg timestamp="20230821 16:45:19.997" level="FAIL">NoSuchWindowException: Message: no such window: target window already closed
+from unknown error: web view not found
+  (Session info: chrome=116.0.5845.97)
+Stacktrace:
+	GetHandleVerifier [0x00007FF6065852A2+57122]
+	(No symbol) [0x00007FF6064FEA92]
+	(No symbol) [0x00007FF6063CE3AB]
+	(No symbol) [0x00007FF6063AE1B9]
+	(No symbol) [0x00007FF60642B417]
+	(No symbol) [0x00007FF60643E24F]
+	(No symbol) [0x00007FF606426DB3]
+	(No symbol) [0x00007FF6063FD2B1]
+	(No symbol) [0x00007FF6063FE494]
+	GetHandleVerifier [0x00007FF60682EF82+2849794]
+	GetHandleVerifier [0x00007FF606881D24+3189156]
+	GetHandleVerifier [0x00007FF60687ACAF+3160367]
+	GetHandleVerifier [0x00007FF606616D06+653702]
+	(No symbol) [0x00007FF60650A208]
+	(No symbol) [0x00007FF6065062C4]
+	(No symbol) [0x00007FF6065063F6]
+	(No symbol) [0x00007FF6064F67A3]
+	BaseThreadInitThunk [0x00007FF85A76257D+29]
+	RtlUserThreadStart [0x00007FF85AC0AA78+40]
+</msg>
+<status status="FAIL" starttime="20230821 16:45:19.979" endtime="20230821 16:45:20.061"/>
+</kw>
+<kw name="Log List" library="Collections">
+<arg>${OfficeNames}</arg>
+<doc>Logs the length and contents of the ``list`` using given ``level``.</doc>
+<status status="NOT RUN" starttime="20230821 16:45:20.061" endtime="20230821 16:45:20.061"/>
+</kw>
+<for flavor="IN">
+<var>${OfficeName}</var>
+<value>@{OfficeNames}</value>
+<iter>
+<var name="${OfficeName}"/>
+<if>
+<branch type="IF" condition="'${OfficeName}' != '${DefaultValue}'">
+<kw name="Select Office Name" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<arg>${OfficeName}</arg>
+<status status="NOT RUN" starttime="20230821 16:45:20.061" endtime="20230821 16:45:20.061"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:45:20.061" endtime="20230821 16:45:20.061"/>
+</kw>
+<kw name="Click Filter button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:20.061" endtime="20230821 16:45:20.061"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:45:20.061" endtime="20230821 16:45:20.061"/>
+</kw>
+<kw name="Verify Assigned Role" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:20.061" endtime="20230821 16:45:20.061"/>
+</kw>
+<if>
+<branch type="IF" condition="${Row_Count} == 1">
+<kw name="Click on Map Role button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:20.061" endtime="20230821 16:45:20.061"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:45:20.061" endtime="20230821 16:45:20.061"/>
+</kw>
+<kw name="Click on Role Button" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:20.061" endtime="20230821 16:45:20.061"/>
+</kw>
+<kw name="Select Approver checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:20.069" endtime="20230821 16:45:20.069"/>
+</kw>
+<kw name="Select Employee checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:20.069" endtime="20230821 16:45:20.069"/>
+</kw>
+<kw name="Select Establishment Incharge Clerk checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:20.069" endtime="20230821 16:45:20.069"/>
+</kw>
+<kw name="Select Establishment Incharge Officer checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:20.069" endtime="20230821 16:45:20.069"/>
+</kw>
+<kw name="Select Office Admin checkbox" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:20.069" endtime="20230821 16:45:20.069"/>
+</kw>
+<kw name="Click on Save button and verify Message" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:20.069" endtime="20230821 16:45:20.069"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" starttime="20230821 16:45:20.069" endtime="20230821 16:45:20.069"/>
+</kw>
+<kw name="Click on Ok button on Success Message Window" library="DepartmentalHierarchy&amp;RoleMappingPanel">
+<status status="NOT RUN" starttime="20230821 16:45:20.069" endtime="20230821 16:45:20.069"/>
+</kw>
+<status status="NOT RUN" starttime="20230821 16:45:20.061" endtime="20230821 16:45:20.069"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="NOT RUN" starttime="20230821 16:45:20.069" endtime="20230821 16:45:20.069"/>
+</continue>
+<status status="NOT RUN" starttime="20230821 16:45:20.069" endtime="20230821 16:45:20.069"/>
+</branch>
+<status status="NOT RUN" starttime="20230821 16:45:20.061" endtime="20230821 16:45:20.069"/>
+</if>
+<status status="NOT RUN" starttime="20230821 16:45:20.061" endtime="20230821 16:45:20.069"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="NOT RUN" starttime="20230821 16:45:20.069" endtime="20230821 16:45:20.069"/>
+</continue>
+<status status="NOT RUN" starttime="20230821 16:45:20.069" endtime="20230821 16:45:20.069"/>
+</branch>
+<status status="NOT RUN" starttime="20230821 16:45:20.061" endtime="20230821 16:45:20.069"/>
+</if>
+<status status="NOT RUN" starttime="20230821 16:45:20.061" endtime="20230821 16:45:20.069"/>
+</iter>
+<status status="NOT RUN" starttime="20230821 16:45:20.061" endtime="20230821 16:45:20.069"/>
+</for>
+<status status="FAIL" starttime="20230821 16:45:14.816" endtime="20230821 16:45:20.069"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="NOT RUN" starttime="20230821 16:45:20.069" endtime="20230821 16:45:20.069"/>
+</continue>
+<status status="NOT RUN" starttime="20230821 16:45:20.069" endtime="20230821 16:45:20.069"/>
+</branch>
+<status status="FAIL" starttime="20230821 16:45:14.816" endtime="20230821 16:45:20.069"/>
+</if>
+<status status="FAIL" starttime="20230821 16:45:14.816" endtime="20230821 16:45:20.069"/>
+</iter>
+<status status="FAIL" starttime="20230821 16:44:31.558" endtime="20230821 16:45:20.069"/>
+</for>
+<status status="FAIL" starttime="20230821 16:44:31.283" endtime="20230821 16:45:20.069"/>
+</branch>
+<status status="FAIL" starttime="20230821 16:44:31.275" endtime="20230821 16:45:20.069"/>
+</if>
+<status status="FAIL" starttime="20230821 16:44:29.114" endtime="20230821 16:45:20.069"/>
+</branch>
+<branch type="ELSE">
+<continue>
+<status status="NOT RUN" starttime="20230821 16:45:20.069" endtime="20230821 16:45:20.069"/>
+</continue>
+<status status="NOT RUN" starttime="20230821 16:45:20.069" endtime="20230821 16:45:20.069"/>
+</branch>
+<status status="FAIL" starttime="20230821 16:44:29.114" endtime="20230821 16:45:20.069"/>
+</if>
+<status status="FAIL" starttime="20230821 16:44:29.114" endtime="20230821 16:45:20.069"/>
+</iter>
+<status status="FAIL" starttime="20230821 16:44:22.250" endtime="20230821 16:45:20.069"/>
+</for>
+<status status="FAIL" starttime="20230821 16:44:14.714" endtime="20230821 16:45:20.069"/>
+</kw>
+<kw name="Close the Browser Session" library="Common" type="TEARDOWN">
+<kw name="Close Browser" library="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" starttime="20230821 16:45:20.078" endtime="20230821 16:45:22.229"/>
+</kw>
+<status status="PASS" starttime="20230821 16:45:20.078" endtime="20230821 16:45:22.229"/>
+</kw>
+<tag>123</tag>
+<status status="FAIL" starttime="20230821 16:43:38.404" endtime="20230821 16:45:22.229">NoSuchWindowException: Message: no such window: target window already closed
+from unknown error: web view not found
+  (Session info: chrome=116.0.5845.97)
+Stacktrace:
+	GetHandleVerifier [0x00007FF6065852A2+57122]
+	(No symbol) [0x00007FF6064FEA92]
+	(No symbol) [0x00007FF6063CE3AB]
+	(No symbol) [0x00007FF6063AE1B9]
+	(No symbol) [0x00007FF60642B417]
+	(No symbol) [0x00007FF60643E24F]
+	(No symbol) [0x00007FF606426DB3]
+	(No symbol) [0x00007FF6063FD2B1]
+	(No symbol) [0x00007FF6063FE494]
+	GetHandleVerifier [0x00007FF60682EF82+2849794]
+	GetHandleVerifier [0x00007FF606881D24+3189156]
+	GetHandleVerifier [0x00007FF60687ACAF+3160367]
+	GetHandleVerifier [0x00007FF606616D06+653702]
+	(No symbol) [0x00007FF60650A208]
+	(No symbol) [0x00007FF6065062C4]
+	(No symbol) [0x00007FF6065063F6]
+	(No symbol) [0x00007FF6064F67A3]
+	BaseThreadInitThunk [0x00007FF85A76257D+29]
+	RtlUserThreadStart [0x00007FF85AC0AA78+40]
+</status>
+</test>
+<doc>Provide Role to Departments</doc>
+<status status="FAIL" starttime="20230821 16:43:37.951" endtime="20230821 16:45:22.237"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="0" fail="1" skip="0">123</stat>
+</tag>
+<suite>
+<stat pass="0" fail="1" skip="0" id="s1" name="Rolemapping">Rolemapping</stat>
+</suite>
+</statistics>
+<errors>
+<msg timestamp="20230821 16:45:19.989" level="WARN">Keyword 'Capture Page Screenshot' could not be run on failure: Message: no such window: target window already closed
+from unknown error: web view not found
+  (Session info: chrome=116.0.5845.97)
+Stacktrace:
+	GetHandleVerifier [0x00007FF6065852A2+57122]
+	(No symbol) [0x00007FF6064FEA92]
+	(No symbol) [0x00007FF6063CE3AB]
+	(No symbol) [0x00007FF6063AE1B9]
+	(No symbol) [0x00007FF60642B417]
+	(No symbol) [0x00007FF60643E24F]
+	(No symbol) [0x00007FF606426DB3]
+	(No symbol) [0x00007FF6063FD2B1]
+	(No symbol) [0x00007FF6063FE494]
+	GetHandleVerifier [0x00007FF60682EF82+2849794]
+	GetHandleVerifier [0x00007FF606881D24+3189156]
+	GetHandleVerifier [0x00007FF60687ACAF+3160367]
+	GetHandleVerifier [0x00007FF606616D06+653702]
+	(No symbol) [0x00007FF60650A208]
+	(No symbol) [0x00007FF6065062C4]
+	(No symbol) [0x00007FF6065063F6]
+	(No symbol) [0x00007FF6064F67A3]
+	BaseThreadInitThunk [0x00007FF85A76257D+29]
+	RtlUserThreadStart [0x00007FF85AC0AA78+40]
+</msg>
+</errors>
+</robot>

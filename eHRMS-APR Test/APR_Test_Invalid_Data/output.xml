@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 5.0a1 (Python 3.10.1 on win32)" generated="20230223 15:11:03.579" rpa="false" schemaversion="3">
+<suite id="s1" name="Invalid Data Apr" source="D:\Softwares\Pycharm\RobotFramework\eHRMS\eHRMS-APR Test\APR_Test_Invalid_Data\invalid_data_apr.robot">
+<test id="s1-t1" name="Fill the APR form and submit">
+<kw name="Open the browser with the eHRMS url" library="Resource" type="SETUP">
+<kw name="Open Browser" library="SeleniumLibrary">
+<arg>${URL}</arg>
+<arg>${Browser}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<msg timestamp="20230223 15:11:03.896" level="INFO">Opening browser 'Chrome' to base url 'https://sarabhai-coe.mapit.gov.in/eHRMS_Test/main/Home/Index'.</msg>
+<status status="PASS" starttime="20230223 15:11:03.895" endtime="20230223 15:11:09.734"/>
+</kw>
+<kw name="Maximize Browser Window" library="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" starttime="20230223 15:11:09.734" endtime="20230223 15:11:09.866"/>
+</kw>
+<status status="PASS" starttime="20230223 15:11:03.895" endtime="20230223 15:11:09.867"/>
+</kw>
+<kw name="Fill the APR form and verify errors">
+<arg>testempname@yopmail.com</arg>
+<arg>Mapit@123</arg>
+<arg>number:23</arg>
+<arg>Test Address</arg>
+<arg>Residential</arg>
+<arg>5000</arg>
+<arg>18500000</arg>
+<arg>True</arg>
+<arg>False</arg>
+<arg>Test Owner Name</arg>
+<arg>8</arg>
+<arg>Test</arg>
+<arg>Purchased</arg>
+<arg>Test Vendor Name</arg>
+<arg>350000</arg>
+<arg>Test</arg>
+<kw name="Fill the login Form">
+<arg>${User_Name}</arg>
+<arg>${Password}</arg>
+<kw name="Click Button" library="SeleniumLibrary">
+<arg>Login</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<msg timestamp="20230223 15:11:09.868" level="INFO">Clicking button 'Login'.</msg>
+<status status="PASS" starttime="20230223 15:11:09.868" endtime="20230223 15:11:09.935"/>
+</kw>
+<kw name="Click Link" library="SeleniumLibrary">
+<arg>Login With Username</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<msg timestamp="20230223 15:11:09.935" level="INFO">Clicking link 'Login With Username'.</msg>
+<status status="PASS" starttime="20230223 15:11:09.935" endtime="20230223 15:11:10.487"/>
+</kw>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>id:username</arg>
+<arg>${User_Name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20230223 15:11:10.489" level="INFO">Typing text 'testempname@yopmail.com' into text field 'id:username'.</msg>
+<status status="PASS" starttime="20230223 15:11:10.488" endtime="20230223 15:11:10.589"/>
+</kw>
+<kw name="Input Password" library="SeleniumLibrary">
+<arg>id:password</arg>
+<arg>${Password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<msg timestamp="20230223 15:11:10.589" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg timestamp="20230223 15:11:10.623" level="INFO">Temporally setting log level to: NONE</msg>
+<msg timestamp="20230223 15:11:10.673" level="INFO">Log level changed from NONE to INFO.</msg>
+<status status="PASS" starttime="20230223 15:11:10.589" endtime="20230223 15:11:10.673"/>
+</kw>
+<kw name="Get Value From User" library="Dialogs">
+<var>${Captcha}</var>
+<arg>Enter Captcha</arg>
+<doc>Pauses test execution and asks user to input a value.</doc>
+<msg timestamp="20230223 15:11:20.441" level="INFO">${Captcha} = 64</msg>
+<status status="PASS" starttime="20230223 15:11:10.673" endtime="20230223 15:11:20.441"/>
+</kw>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>id=captcha</arg>
+<arg>${Captcha}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20230223 15:11:20.441" level="INFO">Typing text '64' into text field 'id=captcha'.</msg>
+<status status="PASS" starttime="20230223 15:11:20.441" endtime="20230223 15:11:20.540"/>
+</kw>
+<status status="PASS" starttime="20230223 15:11:09.868" endtime="20230223 15:11:20.541"/>
+</kw>
+<kw name="Wait until it checks and allows to login">
+<arg>${Employee_Dashboard}</arg>
+<kw name="Click Button" library="SeleniumLibrary">
+<arg>Login</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<msg timestamp="20230223 15:11:20.541" level="INFO">Clicking button 'Login'.</msg>
+<status status="PASS" starttime="20230223 15:11:20.541" endtime="20230223 15:11:20.612"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>10s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20230223 15:11:30.624" level="INFO">Slept 10 seconds</msg>
+<status status="PASS" starttime="20230223 15:11:20.612" endtime="20230223 15:11:30.624"/>
+</kw>
+<kw name="Element Text Should Be" library="SeleniumLibrary">
+<arg>${element}</arg>
+<arg>Employee Dashboard</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<msg timestamp="20230223 15:11:30.625" level="INFO">Verifying element 'css:.breadcrumb-elements' contains exact text 'Employee Dashboard'.</msg>
+<status status="PASS" starttime="20230223 15:11:30.624" endtime="20230223 15:11:30.646"/>
+</kw>
+<status status="PASS" starttime="20230223 15:11:20.541" endtime="20230223 15:11:30.646"/>
+</kw>
+<kw name="Go to Module &gt;&gt; Annual Property Return (APR) Panel">
+<kw name="Click Link" library="SeleniumLibrary">
+<arg>Module</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<msg timestamp="20230223 15:11:30.647" level="INFO">Clicking link 'Module'.</msg>
+<status status="PASS" starttime="20230223 15:11:30.647" endtime="20230223 15:11:30.754"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20230223 15:11:33.768" level="INFO">Slept 3 seconds</msg>
+<status status="PASS" starttime="20230223 15:11:30.754" endtime="20230223 15:11:33.768"/>
+</kw>
+<kw name="Click Link" library="SeleniumLibrary">
+<arg>Annual Property Return (APR)</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<msg timestamp="20230223 15:11:33.768" level="INFO">Clicking link 'Annual Property Return (APR)'.</msg>
+<status status="PASS" starttime="20230223 15:11:33.768" endtime="20230223 15:11:34.295"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>10s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20230223 15:11:44.308" level="INFO">Slept 10 seconds</msg>
+<status status="PASS" starttime="20230223 15:11:34.295" endtime="20230223 15:11:44.308"/>
+</kw>
+<status status="PASS" starttime="20230223 15:11:30.647" endtime="20230223 15:11:44.308"/>
+</kw>
+<kw name="Fill the APR form">
+<arg>${Current Salary}</arg>
+<arg>${Basic Salary}</arg>
+<arg>${APR Fill}</arg>
+<arg>${State Name}</arg>
+<arg>${Property_Address}</arg>
+<arg>${Property_Type}</arg>
+<arg>${Land_in_square_feet}</arg>
+<arg>${Current_Value}</arg>
+<arg>${Type_Of_Ownership1}</arg>
+<arg>${Type_Of_Ownership2}</arg>
+<arg>${Name_of_land_owner}</arg>
+<arg>${Relationship_with_the_land_owner}</arg>
+<arg>${Other}</arg>
+<arg>${Type_Of_Purchase}</arg>
+<arg>${Vendor_Name}</arg>
+<arg>${Annual Income}</arg>
+<arg>${Accusation}</arg>
+<msg timestamp="20230223 15:11:44.318" level="FAIL">Variable '${Current Salary}' not found.</msg>
+<status status="FAIL" starttime="20230223 15:11:44.308" endtime="20230223 15:11:44.318"/>
+</kw>
+<status status="FAIL" starttime="20230223 15:11:09.867" endtime="20230223 15:11:44.318"/>
+</kw>
+<kw name="Close the Browser Session" library="Resource" type="TEARDOWN">
+<kw name="Close Browser" library="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" starttime="20230223 15:11:44.319" endtime="20230223 15:11:46.488"/>
+</kw>
+<status status="PASS" starttime="20230223 15:11:44.319" endtime="20230223 15:11:46.488"/>
+</kw>
+<status status="FAIL" starttime="20230223 15:11:03.893" endtime="20230223 15:11:46.488">Variable '${Current Salary}' not found.</status>
+</test>
+<doc>Verify APR Functionality</doc>
+<status status="FAIL" starttime="20230223 15:11:03.580" endtime="20230223 15:11:46.488"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat pass="0" fail="1" skip="0" id="s1" name="Invalid Data Apr">Invalid Data Apr</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

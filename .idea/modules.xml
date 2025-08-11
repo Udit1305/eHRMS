@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/../RahulShetty_Tutorials/.idea/RahulShetty_Tutorials.iml" filepath="$PROJECT_DIR$/../RahulShetty_Tutorials/.idea/RahulShetty_Tutorials.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../Redmine/.idea/Redmine.iml" filepath="$PROJECT_DIR$/../Redmine/.idea/Redmine.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../eHRMS/.idea/eHRMS.iml" filepath="$PROJECT_DIR$/../eHRMS/.idea/eHRMS.iml" />
+    </modules>
+  </component>
+</project>

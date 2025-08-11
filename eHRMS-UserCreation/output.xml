@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 5.0a1 (Python 3.10.1 on win32)" generated="20220616 17:26:20.119" rpa="false" schemaversion="3">
+<suite id="s1" name="DistrictUserCreation" source="C:\Users\Dell\PycharmProjects\RobotFramework\eHRMS-UserCreation\DistrictUserCreation.robot">
+<test id="s1-t1" name="OfficeAdmin1">
+<kw name="Open the browser with the eHRMS url" library="Resource" type="SETUP">
+<kw name="Open Browser" library="Selenium2Library">
+<arg>${URL}</arg>
+<arg>${Browser}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<msg timestamp="20220616 17:26:23.349" level="INFO">Opening browser 'Chrome' to base url 'https://sarabhai-coe.mapit.gov.in/eHRMS_Test/main/Home/Index'.</msg>
+<status status="PASS" starttime="20220616 17:26:23.349" endtime="20220616 17:26:33.501"/>
+</kw>
+<status status="PASS" starttime="20220616 17:26:23.349" endtime="20220616 17:26:33.501"/>
+</kw>
+<kw name="Create User">
+<arg>8348_OfficeAdmin</arg>
+<arg>Mapit@123</arg>
+<arg>DistrictLevel</arg>
+<arg>Rajgarh</arg>
+<arg>Veer Sawarkar Govt College Pachor</arg>
+<arg>Office Admin</arg>
+<arg>Office Admin</arg>
+<arg>Test</arg>
+<arg>TestOfficeAdmin</arg>
+<arg>VSGCOfficeAdmin@yopmail.com</arg>
+<arg>9911974979</arg>
+<kw name="Fill the login Form">
+<arg>${User_Name}</arg>
+<arg>${Password}</arg>
+<kw name="Click Button" library="Selenium2Library">
+<arg>Login</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<msg timestamp="20220616 17:26:33.504" level="INFO">Clicking button 'Login'.</msg>
+<status status="PASS" starttime="20220616 17:26:33.504" endtime="20220616 17:26:33.583"/>
+</kw>
+<kw name="Click Link" library="Selenium2Library">
+<arg>Login With Username</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<msg timestamp="20220616 17:26:33.583" level="INFO">Clicking link 'Login With Username'.</msg>
+<status status="PASS" starttime="20220616 17:26:33.583" endtime="20220616 17:26:34.561"/>
+</kw>
+<kw name="Input Text" library="Selenium2Library">
+<arg>username</arg>
+<arg>${User_Name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220616 17:26:34.562" level="INFO">Typing text '8348_OfficeAdmin' into text field 'username'.</msg>
+<status status="PASS" starttime="20220616 17:26:34.561" endtime="20220616 17:26:34.760"/>
+</kw>
+<kw name="Input Password" library="Selenium2Library">
+<arg>password</arg>
+<arg>${Password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<msg timestamp="20220616 17:26:34.760" level="INFO">Typing password into text field 'password'.</msg>
+<msg timestamp="20220616 17:26:34.806" level="INFO">Temporally setting log level to: NONE</msg>
+<msg timestamp="20220616 17:26:34.997" level="INFO">Log level changed from NONE to INFO.</msg>
+<status status="PASS" starttime="20220616 17:26:34.760" endtime="20220616 17:26:34.997"/>
+</kw>
+<kw name="Get Value From User" library="Dialogs">
+<var>${Captcha}</var>
+<arg>Enter Captcha</arg>
+<doc>Pauses test execution and asks user to input a value.</doc>
+<msg timestamp="20220616 17:27:01.748" level="INFO">${Captcha} = 63</msg>
+<status status="PASS" starttime="20220616 17:26:34.997" endtime="20220616 17:27:01.748"/>
+</kw>
+<kw name="Input Text" library="Selenium2Library">
+<arg>captcha</arg>
+<arg>${Captcha}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220616 17:27:01.749" level="INFO">Typing text '63' into text field 'captcha'.</msg>
+<status status="PASS" starttime="20220616 17:27:01.749" endtime="20220616 17:27:01.889"/>
+</kw>
+<status status="PASS" starttime="20220616 17:26:33.503" endtime="20220616 17:27:01.889"/>
+</kw>
+<kw name="Wait until it checks and allows to login">
+<arg>${Dashboard_Name}</arg>
+<kw name="Click Button" library="Selenium2Library">
+<arg>Login</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<msg timestamp="20220616 17:27:01.890" level="INFO">Clicking button 'Login'.</msg>
+<status status="PASS" starttime="20220616 17:27:01.890" endtime="20220616 17:27:02.023"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>12s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220616 17:27:14.035" level="INFO">Slept 12 seconds</msg>
+<status status="PASS" starttime="20220616 17:27:02.023" endtime="20220616 17:27:14.035"/>
+</kw>
+<kw name="Element Text Should Be" library="Selenium2Library">
+<arg>${element}</arg>
+<arg>Office Admin Dashboard</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<msg timestamp="20220616 17:27:14.035" level="INFO">Verifying element 'css:.breadcrumb-elements' contains exact text 'Office Admin Dashboard'.</msg>
+<status status="PASS" starttime="20220616 17:27:14.035" endtime="20220616 17:27:14.067"/>
+</kw>
+<status status="PASS" starttime="20220616 17:27:01.889" endtime="20220616 17:27:14.067"/>
+</kw>
+<kw name="Go to User Creation Panel">
+<arg>${Panel_Name}</arg>
+<kw name="Wait Until Element Is Enabled" library="Selenium2Library">
+<arg>${UserCreationLink}</arg>
+<arg>5s</arg>
+<doc>Waits until the element ``locator`` is enabled.</doc>
+<status status="PASS" starttime="20220616 17:27:14.067" endtime="20220616 17:27:14.145"/>
+</kw>
+<kw name="Click Link" library="Selenium2Library">
+<arg>${UserCreationLink}</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<msg timestamp="20220616 17:27:14.145" level="INFO">Clicking link 'xpath:(//a[@href="/eHRMS_test/main/Administration/Administration/UserCreation"])'.</msg>
+<status status="PASS" starttime="20220616 17:27:14.145" endtime="20220616 17:27:15.071"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220616 17:27:20.079" level="INFO">Slept 5 seconds</msg>
+<status status="PASS" starttime="20220616 17:27:15.071" endtime="20220616 17:27:20.079"/>
+</kw>
+<kw name="Wait Until Element Is Visible" library="Selenium2Library">
+<arg>${element}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" starttime="20220616 17:27:20.079" endtime="20220616 17:27:20.126"/>
+</kw>
+<kw name="Element Text Should Be" library="Selenium2Library">
+<arg>${element}</arg>
+<arg>USER CREATION</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<msg timestamp="20220616 17:27:20.126" level="INFO">Verifying element 'css:.col-lg-6' contains exact text 'USER CREATION'.</msg>
+<status status="PASS" starttime="20220616 17:27:20.126" endtime="20220616 17:27:20.157"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220616 17:27:25.168" level="INFO">Slept 5 seconds</msg>
+<status status="PASS" starttime="20220616 17:27:20.157" endtime="20220616 17:27:25.168"/>
+</kw>
+<status status="PASS" starttime="20220616 17:27:14.067" endtime="20220616 17:27:25.168"/>
+</kw>
+<kw name="Create User of Department">
+<arg>${Office_Level}</arg>
+<arg>${District}</arg>
+<arg>${Office}</arg>
+<arg>${type}</arg>
+<arg>${Role}</arg>
+<arg>${Officer_Name}</arg>
+<arg>${Officer_Designation}</arg>
+<arg>${Email}</arg>
+<arg>${Mobile}</arg>
+<kw name="Wait Until Element Is Enabled" library="Selenium2Library">
+<arg>OfficeLevelId</arg>
+<doc>Waits until the element ``locator`` is enabled.</doc>
+<status status="PASS" starttime="20220616 17:27:25.168" endtime="20220616 17:27:25.199"/>
+</kw>
+<kw name="Click Element" library="Selenium2Library">
+<arg>xpath:(//*[@id="OfficeLevelId"]/option[normalize-space()='${Office_Level}'])</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20220616 17:27:25.199" level="INFO">Clicking element 'xpath:(//*[@id="OfficeLevelId"]/option[normalize-space()='DistrictLevel'])'.</msg>
+<status status="PASS" starttime="20220616 17:27:25.199" endtime="20220616 17:27:25.277"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220616 17:27:27.278" level="INFO">Slept 2 seconds</msg>
+<status status="PASS" starttime="20220616 17:27:25.277" endtime="20220616 17:27:27.278"/>
+</kw>
+<kw name="Click Element" library="Selenium2Library">
+<arg>xpath:(//*[@id="ddlDynamic"]/option[normalize-space()='${District}'])</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20220616 17:27:27.278" level="INFO">Clicking element 'xpath:(//*[@id="ddlDynamic"]/option[normalize-space()='Rajgarh'])'.</msg>
+<status status="PASS" starttime="20220616 17:27:27.278" endtime="20220616 17:27:27.327"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220616 17:27:29.339" level="INFO">Slept 2 seconds</msg>
+<status status="PASS" starttime="20220616 17:27:27.327" endtime="20220616 17:27:29.339"/>
+</kw>
+<kw name="Click Element" library="Selenium2Library">
+<arg>xpath:(//*[@id="Office_Id"]/option[normalize-space()='${Office}'])</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20220616 17:27:29.339" level="INFO">Clicking element 'xpath:(//*[@id="Office_Id"]/option[normalize-space()='Veer Sawarkar Govt College Pachor'])'.</msg>
+<status status="PASS" starttime="20220616 17:27:29.339" endtime="20220616 17:27:29.413"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220616 17:27:31.414" level="INFO">Slept 2 seconds</msg>
+<status status="PASS" starttime="20220616 17:27:29.413" endtime="20220616 17:27:31.414"/>
+</kw>
+<kw name="Click Element" library="Selenium2Library">
+<arg>xpath:(//*[@id="User_Type_Id"]/option[normalize-space()='${type}'])</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20220616 17:27:31.414" level="INFO">Clicking element 'xpath:(//*[@id="User_Type_Id"]/option[normalize-space()='Office Admin'])'.</msg>
+<status status="PASS" starttime="20220616 17:27:31.414" endtime="20220616 17:27:31.471"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220616 17:27:33.475" level="INFO">Slept 2 seconds</msg>
+<status status="PASS" starttime="20220616 17:27:31.471" endtime="20220616 17:27:33.475"/>
+</kw>
+<kw name="Click Element" library="Selenium2Library">
+<arg>${UserRole}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20220616 17:27:33.475" level="INFO">Clicking element 'xpath:(//*[@type="button" and @class="dropdown-toggle ng-binding ng-scope btn btn-default"])'.</msg>
+<status status="PASS" starttime="20220616 17:27:33.475" endtime="20220616 17:27:33.564"/>
+</kw>
+<kw name="Click Element" library="Selenium2Library">
+<arg>xpath:(//span[normalize-space()='${Role}'])</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20220616 17:27:33.564" level="INFO">Clicking element 'xpath:(//span[normalize-space()='Office Admin'])'.</msg>
+<status status="PASS" starttime="20220616 17:27:33.564" endtime="20220616 17:27:33.635"/>
+</kw>
+<kw name="Element Should Be Visible" library="Selenium2Library">
+<arg>xpath:(//*[@class="bage ng-binding ng-scope" and normalize-space()='${Role}'])</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<msg timestamp="20220616 17:27:33.667" level="INFO">Element 'xpath:(//*[@class="bage ng-binding ng-scope" and normalize-space()='Office Admin'])' is displayed.</msg>
+<status status="PASS" starttime="20220616 17:27:33.635" endtime="20220616 17:27:33.667"/>
+</kw>
+<kw name="Input Text" library="Selenium2Library">
+<arg>NodalOfficerName</arg>
+<arg>${Officer_Name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220616 17:27:33.667" level="INFO">Typing text 'Test' into text field 'NodalOfficerName'.</msg>
+<status status="PASS" starttime="20220616 17:27:33.667" endtime="20220616 17:27:33.821"/>
+</kw>
+<kw name="Input Text" library="Selenium2Library">
+<arg>NodalOfficerDesignation</arg>
+<arg>${Officer_Designation}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220616 17:27:33.822" level="INFO">Typing text 'TestOfficeAdmin' into text field 'NodalOfficerDesignation'.</msg>
+<status status="PASS" starttime="20220616 17:27:33.821" endtime="20220616 17:27:34.027"/>
+</kw>
+<kw name="Input Text" library="Selenium2Library">
+<arg>EmailID</arg>
+<arg>${Email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220616 17:27:34.028" level="INFO">Typing text 'VSGCOfficeAdmin@yopmail.com' into text field 'EmailID'.</msg>
+<status status="PASS" starttime="20220616 17:27:34.028" endtime="20220616 17:27:34.370"/>
+</kw>
+<kw name="Input Text" library="Selenium2Library">
+<arg>MobileNo</arg>
+<arg>${Mobile}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220616 17:27:34.370" level="INFO">Typing text '9911974979' into text field 'MobileNo'.</msg>
+<status status="PASS" starttime="20220616 17:27:34.370" endtime="20220616 17:27:34.578"/>
+</kw>
+<kw name="Click Button" library="Selenium2Library">
+<arg>btnSave</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<msg timestamp="20220616 17:27:34.579" level="INFO">Clicking button 'btnSave'.</msg>
+<status status="PASS" starttime="20220616 17:27:34.578" endtime="20220616 17:27:34.696"/>
+</kw>
+<kw name="Wait Until Element Is Visible" library="Selenium2Library">
+<arg>${Popup_Window}</arg>
+<arg>5s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" starttime="20220616 17:27:34.697" endtime="20220616 17:27:35.354"/>
+</kw>
+<kw name="Element Text Should Be" library="Selenium2Library">
+<arg>${Success_Message}</arg>
+<arg>User Created Successfully.</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<msg timestamp="20220616 17:27:35.354" level="INFO">Verifying element 'xpath:(//*[@class="swal2-content" and @style="display: block;"])' contains exact text 'User Created Successfully.'.</msg>
+<status status="PASS" starttime="20220616 17:27:35.354" endtime="20220616 17:27:35.386"/>
+</kw>
+<kw name="Wait Until Element Is Visible" library="Selenium2Library">
+<arg>${Popup_OK_Button}</arg>
+<arg>5s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" starttime="20220616 17:27:35.386" endtime="20220616 17:27:35.417"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220616 17:27:37.425" level="INFO">Slept 2 seconds</msg>
+<status status="PASS" starttime="20220616 17:27:35.417" endtime="20220616 17:27:37.425"/>
+</kw>
+<kw name="Click Button" library="Selenium2Library">
+<arg>${Popup_OK_Button}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<msg timestamp="20220616 17:27:37.425" level="INFO">Clicking button 'xpath:(//*[@type = "button" and @class="swal2-confirm swal2-styled"])'.</msg>
+<status status="PASS" starttime="20220616 17:27:37.425" endtime="20220616 17:27:38.567"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220616 17:27:40.578" level="INFO">Slept 2 seconds</msg>
+<status status="PASS" starttime="20220616 17:27:38.567" endtime="20220616 17:27:40.578"/>
+</kw>
+<status status="PASS" starttime="20220616 17:27:25.168" endtime="20220616 17:27:40.578"/>
+</kw>
+<status status="PASS" starttime="20220616 17:26:33.502" endtime="20220616 17:27:40.578"/>
+</kw>
+<kw name="Close the Browser Session" library="Resource" type="TEARDOWN">
+<kw name="Close Browser" library="Selenium2Library">
+<doc>Closes the current browser.</doc>
+<status status="PASS" starttime="20220616 17:27:40.578" endtime="20220616 17:27:45.714"/>
+</kw>
+<status status="PASS" starttime="20220616 17:27:40.578" endtime="20220616 17:27:45.714"/>
+</kw>
+<status status="PASS" starttime="20220616 17:26:23.349" endtime="20220616 17:27:45.714"/>
+</test>
+<doc>Provide Role to Departments</doc>
+<status status="PASS" starttime="20220616 17:26:20.134" endtime="20220616 17:27:45.714"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat pass="1" fail="0" skip="0" id="s1" name="DistrictUserCreation">DistrictUserCreation</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

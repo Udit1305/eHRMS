@@ -1,0 +1,2 @@
+*** Test Cases ***;${User_Name};${Password};${Office_Level};${District};${Office};${type};${Role};${Officer_Name};${Officer_Designation};${Email};${Mobile}
+OfficeAdmin1;8348_OfficeAdmin;Mapit@123;DistrictLevel;Rajgarh;Veer Sawarkar Govt College Pachor;Office Admin;Office Admin;Test;TestOfficeAdmin;VSGCOfficeAdmin@yopmail.com;9911974979
